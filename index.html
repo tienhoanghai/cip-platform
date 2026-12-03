@@ -1,71 +1,150 @@
- 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CIP - Community Intelligence Platform</title>
+
 <style>
 :root {
-  --bg:#08111f; --panel:#111f33; --line:#243750;
-  --text:#edf4ff; --muted:#9aacc4; --blue:#65a8ff;
+  --bg:#08111f;
+  --panel:#111f33;
+  --line:#243750;
+  --text:#edf4ff;
+  --muted:#9aacc4;
+  --blue:#65a8ff;
   --green:#65d6a0;
+  --red:#ff8585;
 }
 * { box-sizing:border-box; }
 body {
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:Arial,sans-serif; line-height:1.6;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
 }
 header {
-  padding:18px 6%; border-bottom:1px solid var(--line);
-  display:flex; justify-content:space-between; align-items:center;
-  gap:12px; flex-wrap:wrap;
+  padding:18px 6%;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
 }
-.logo { font-size:23px; font-weight:800; color:var(--blue); }
+.logo {
+  font-size:23px;
+  font-weight:800;
+  color:var(--blue);
+}
 nav a {
-  color:var(--muted); text-decoration:none; margin-left:16px;
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:16px;
   font-size:14px;
 }
-main { max-width:1050px; margin:auto; padding:35px 20px; }
-.hero {
-  padding:35px 25px; border:1px solid var(--line);
-  border-radius:20px; background:linear-gradient(130deg,#142c4b,#101b30);
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:35px 20px;
 }
-h1 { font-size:clamp(28px,5vw,43px); line-height:1.2; margin:0 0 12px; }
+.hero {
+  padding:35px 25px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(130deg,#142c4b,#101b30);
+}
+h1 {
+  font-size:clamp(28px,5vw,43px);
+  line-height:1.2;
+  margin:0 0 12px;
+}
 h2 { margin-top:35px; }
 p { color:var(--muted); }
 .grid {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:14px; margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+  margin-top:20px;
 }
 .card {
-  padding:20px; background:var(--panel);
-  border:1px solid var(--line); border-radius:15px;
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
 }
 .card h3 { margin-top:0; }
 input,select,textarea {
-  width:100%; padding:13px; margin:7px 0 13px;
-  border:1px solid var(--line); border-radius:9px;
-  background:#0b1728; color:var(--text); font-size:15px;
+  width:100%;
+  padding:13px;
+  margin:7px 0 13px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#0b1728;
+  color:var(--text);
+  font-size:15px;
+}
+textarea {
+  min-height:110px;
+  resize:vertical;
 }
 button {
-  padding:11px 17px; border:0; border-radius:9px;
-  background:var(--blue); color:#071321;
-  font-weight:bold; cursor:pointer;
+  padding:11px 17px;
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:#071321;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px 4px 4px 0;
 }
-button:disabled { opacity:.5; cursor:not-allowed; }
+button.secondary {
+  background:#29415f;
+  color:var(--text);
+}
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
 .entry { margin-top:12px; }
 .tag {
-  display:inline-block; padding:3px 9px; border-radius:20px;
-  background:#1b3657; color:#9cc8ff; font-size:12px;
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:20px;
+  background:#1b3657;
+  color:#9cc8ff;
+  font-size:12px;
 }
-#connection { font-size:13px; color:var(--muted); }
+#connection,.message {
+  font-size:13px;
+  color:var(--muted);
+}
+.message.success { color:var(--green); }
+.message.error { color:var(--red); }
+.hidden { display:none; }
+label {
+  display:block;
+  font-size:14px;
+  color:var(--text);
+  margin-top:8px;
+}
 footer {
-  text-align:center; padding:30px; border-top:1px solid var(--line);
-  color:var(--muted); font-size:13px;
+  text-align:center;
+  padding:30px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:500px) {
+  nav a { margin-left:8px; font-size:13px; }
+  main { padding:22px 14px; }
+  .hero { padding:25px 18px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -74,10 +153,12 @@ footer {
     <a href="#home">Trang chủ</a>
     <a href="#dictionary">Từ điển</a>
     <a href="#community">Cộng đồng</a>
+    <a href="#account">Tài khoản</a>
   </nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
   <span class="tag">COMMUNITY INTELLIGENCE PLATFORM</span>
   <h1>Hiểu ngôn ngữ.<br>Kết nối cộng đồng.</h1>
@@ -129,59 +210,150 @@ footer {
   </div>
 </section>
 
-<section id="community">
-  <h2>Đóng góp cho CIP</h2>
-  <div class="card">
-    <p>
-      Chức năng gửi dữ liệu lên máy chủ đang được phát triển.
-      Hiện tại biểu mẫu chưa gửi hoặc lưu thông tin lên Supabase.
-    </p>
-    <input disabled placeholder="Từ hoặc cụm từ">
-    <textarea disabled placeholder="Ý nghĩa và ngữ cảnh"></textarea>
-    <button disabled>Đang phát triển</button>
+<section id="account">
+  <h2>Tài khoản cộng đồng</h2>
+
+  <div class="card" id="authPanel">
+    <p>Đăng nhập hoặc tạo tài khoản để gửi đóng góp.</p>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email"
+      placeholder="Nhập email">
+
+    <label for="password">Mật khẩu</label>
+    <input id="password" type="password"
+      autocomplete="current-password"
+      placeholder="Nhập mật khẩu">
+
+    <button id="signupBtn">Đăng ký</button>
+    <button id="loginBtn" class="secondary">Đăng nhập</button>
+
+    <p id="authMessage" class="message" aria-live="polite"></p>
+  </div>
+
+  <div class="card hidden" id="userPanel">
+    <p>Đã đăng nhập với tài khoản:</p>
+    <p id="userEmail"></p>
+    <button id="logoutBtn" class="secondary">Đăng xuất</button>
   </div>
 </section>
+
+<section id="community">
+  <h2>Đóng góp cho CIP</h2>
+
+  <div class="card">
+    <p>
+      Đóng góp từ ngữ hoặc chia sẻ câu chuyện để xây dựng
+      kho tri thức cộng đồng.
+    </p>
+
+    <p id="contributionNotice" class="message">
+      Bạn cần đăng nhập để gửi đóng góp.
+    </p>
+
+    <form id="contributionForm">
+
+      <label for="contentType">Loại đóng góp</label>
+      <select id="contentType" required>
+        <option value="slang">Tiếng lóng / Teencode</option>
+        <option value="story">Câu chuyện cộng đồng</option>
+      </select>
+
+      <label for="contributionTitle">Tiêu đề hoặc từ ngữ</label>
+      <input id="contributionTitle" maxlength="150"
+        placeholder="Ví dụ: lowkey">
+
+      <label for="contributionContent">Nội dung</label>
+      <textarea id="contributionContent" maxlength="5000"
+        placeholder="Mô tả nội dung hoặc kể câu chuyện..."></textarea>
+
+      <label for="contributionMeaning">Ý nghĩa (nếu có)</label>
+      <textarea id="contributionMeaning" maxlength="2000"
+        placeholder="Giải thích ý nghĩa..."></textarea>
+
+      <label for="contributionContext">Ngữ cảnh sử dụng</label>
+      <input id="contributionContext" maxlength="500"
+        placeholder="Ví dụ: trò chuyện trực tuyến">
+
+      <label for="contributionCategory">Danh mục</label>
+      <select id="contributionCategory">
+        <option value="chat">Nhắn tin</option>
+        <option value="internet">Internet</option>
+        <option value="slang">Tiếng lóng</option>
+        <option value="other">Khác</option>
+      </select>
+
+      <button id="submitContribution" type="submit">
+        Gửi đóng góp
+      </button>
+
+      <p id="submitMessage" class="message" aria-live="polite"></p>
+    </form>
+
+    <p>
+      Lưu ý: Không gửi tên thật, địa chỉ, số điện thoại,
+      tên trường/lớp, tài khoản cá nhân hoặc thông tin nhận dạng
+      của bản thân và người khác.
+    </p>
+    <p>
+      Đóng góp sẽ ở trạng thái chờ duyệt. Không có nghĩa là
+      nội dung sẽ được công khai ngay sau khi gửi.
+    </p>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  CIP – Community Intelligence Platform · Prototype 0.3
+  CIP – Community Intelligence Platform · Prototype 0.4
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL = "https://nlaprbfbtoirkrytniwh.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://nlaprbfbtoirkrytniwh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_gRC_wosO_09EhuAwJ6A6hA_MB-YY4ZK";
 
+const SITE_URL = "https://tienhoanghai.github.io/cip-platform/";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 let dictionary = [];
+let currentUser = null;
 
 function normalize(value) {
   return String(value || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d").replace(/Đ/g, "D")
-    .toLowerCase().trim();
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .trim();
 }
+
+function showMessage(elementId, message, type = "") {
+  const element = document.getElementById(elementId);
+  element.textContent = message;
+  element.className = "message " + type;
+}
+
+// -----------------------------
+// DICTIONARY
+// -----------------------------
 
 async function loadDictionary() {
   const status = document.getElementById("connection");
   const container = document.getElementById("entries");
 
-  if (SUPABASE_URL.includes("YOUR_PROJECT_URL") ||
-      SUPABASE_KEY.includes("YOUR_PUBLISHABLE_KEY")) {
-    status.textContent = "Chưa cấu hình thông tin Supabase.";
-    container.textContent = "Vui lòng cấu hình kết nối database.";
-    return;
-  }
-
   try {
-    const baseURL = SUPABASE_URL
-  .replace(/\/+$/, "")
-  .replace(/\/rest\/v1$/, "");
-
-const endpoint =
-  baseURL +
-  "/rest/v1/dictionary_entries" +
-  "?select=id,term,meaning,context,category,example" +
-  "&status=eq.approved&order=term.asc";
+    const endpoint =
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/dictionary_entries" +
+      "?select=id,term,meaning,context,category,example" +
+      "&status=eq.approved&order=term.asc";
 
     const response = await fetch(endpoint, {
       headers: {
@@ -195,27 +367,38 @@ const endpoint =
     }
 
     dictionary = await response.json();
-    status.textContent = "Đã kết nối Supabase · " +
-      dictionary.length + " mục từ đã duyệt.";
+
+    status.textContent =
+      "Đã kết nối Supabase · " +
+      dictionary.length +
+      " mục từ đã duyệt.";
+
     renderDictionary();
 
   } catch (error) {
     status.textContent = "Không thể kết nối database.";
-    container.textContent =
-      "Lỗi tải dữ liệu: " + error.message;
+    container.textContent = "Lỗi tải dữ liệu: " + error.message;
   }
 }
 
 function renderDictionary() {
-  const query = normalize(document.getElementById("search").value);
-  const category = document.getElementById("category").value;
+  const query = normalize(
+    document.getElementById("search").value
+  );
+
+  const category =
+    document.getElementById("category").value;
+
   const container = document.getElementById("entries");
 
   const results = dictionary.filter(item => {
     const text = normalize(
-      item.term + " " + item.meaning + " " +
-      (item.context || "") + " " + (item.example || "")
+      item.term + " " +
+      item.meaning + " " +
+      (item.context || "") + " " +
+      (item.example || "")
     );
+
     return text.includes(query) &&
       (!category || item.category === category);
   });
@@ -256,18 +439,284 @@ function renderDictionary() {
     const tag = document.createElement("span");
     tag.className = "tag";
     tag.textContent = item.category || "other";
-    card.appendChild(tag);
 
+    card.appendChild(tag);
     container.appendChild(card);
   });
 }
 
 document.getElementById("search")
   .addEventListener("input", renderDictionary);
+
 document.getElementById("category")
   .addEventListener("change", renderDictionary);
 
-loadDictionary();
+// -----------------------------
+// AUTHENTICATION
+// -----------------------------
+
+function updateAuthUI() {
+  const authPanel = document.getElementById("authPanel");
+  const userPanel = document.getElementById("userPanel");
+  const notice = document.getElementById("contributionNotice");
+  const submitButton =
+    document.getElementById("submitContribution");
+
+  if (currentUser) {
+    authPanel.classList.add("hidden");
+    userPanel.classList.remove("hidden");
+
+    document.getElementById("userEmail").textContent =
+      currentUser.email || "Tài khoản đã đăng nhập";
+
+    notice.textContent =
+      "Bạn đã đăng nhập. Có thể gửi đóng góp.";
+
+    notice.className = "message success";
+    submitButton.disabled = false;
+
+  } else {
+    authPanel.classList.remove("hidden");
+    userPanel.classList.add("hidden");
+
+    notice.textContent =
+      "Bạn cần đăng nhập để gửi đóng góp.";
+
+    notice.className = "message";
+    submitButton.disabled = true;
+  }
+}
+
+async function signUp() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    showMessage(
+      "authMessage",
+      "Nhập email hợp lệ và mật khẩu tối thiểu 6 ký tự.",
+      "error"
+    );
+    return;
+  }
+
+  const button = document.getElementById("signupBtn");
+  button.disabled = true;
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: SITE_URL
+        }
+      });
+
+    if (error) throw error;
+
+    if (data.session) {
+      showMessage(
+        "authMessage",
+        "Đăng ký thành công.",
+        "success"
+      );
+    } else {
+      showMessage(
+        "authMessage",
+        "Đăng ký thành công. Hãy kiểm tra email để xác nhận tài khoản.",
+        "success"
+      );
+    }
+
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function signIn() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    showMessage(
+      "authMessage",
+      "Vui lòng nhập email và mật khẩu.",
+      "error"
+    );
+    return;
+  }
+
+  const button = document.getElementById("loginBtn");
+  button.disabled = true;
+
+  try {
+    const { error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    showMessage(
+      "authMessage",
+      "Đăng nhập thành công.",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function signOut() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showMessage("authMessage", error.message, "error");
+  }
+}
+
+document.getElementById("signupBtn")
+  .addEventListener("click", signUp);
+
+document.getElementById("loginBtn")
+  .addEventListener("click", signIn);
+
+document.getElementById("logoutBtn")
+  .addEventListener("click", signOut);
+
+supabaseClient.auth.onAuthStateChange(
+  (_event, session) => {
+    currentUser = session?.user || null;
+    updateAuthUI();
+  }
+);
+
+// -----------------------------
+// COMMUNITY CONTRIBUTIONS
+// -----------------------------
+
+document.getElementById("contributionForm")
+  .addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!currentUser) {
+      showMessage(
+        "submitMessage",
+        "Bạn cần đăng nhập trước.",
+        "error"
+      );
+      return;
+    }
+
+    const contentType =
+      document.getElementById("contentType").value;
+
+    const title =
+      document.getElementById("contributionTitle")
+        .value.trim();
+
+    const contentInput =
+      document.getElementById("contributionContent")
+        .value.trim();
+
+    const meaning =
+      document.getElementById("contributionMeaning")
+        .value.trim();
+
+    const context =
+      document.getElementById("contributionContext")
+        .value.trim();
+
+    const category =
+      document.getElementById("contributionCategory").value;
+
+    if (!title || !contentInput) {
+      showMessage(
+        "submitMessage",
+        "Vui lòng nhập tiêu đề và nội dung.",
+        "error"
+      );
+      return;
+    }
+
+    if (contentType === "slang" && !meaning) {
+      showMessage(
+        "submitMessage",
+        "Vui lòng giải thích ý nghĩa của từ ngữ.",
+        "error"
+      );
+      return;
+    }
+
+    const content =
+      contentType === "slang" ? meaning : contentInput;
+
+    const button =
+      document.getElementById("submitContribution");
+
+    button.disabled = true;
+    button.textContent = "Đang gửi...";
+
+    try {
+      const { error } = await supabaseClient
+        .from("contributions")
+        .insert({
+          content_type: contentType,
+          title,
+          content,
+          meaning: meaning || null,
+          context: context || null,
+          category
+        });
+
+      if (error) throw error;
+
+      showMessage(
+        "submitMessage",
+        "Đã gửi đóng góp. Nội dung đang chờ kiểm duyệt.",
+        "success"
+      );
+
+      document.getElementById("contributionForm").reset();
+
+    } catch (error) {
+      showMessage(
+        "submitMessage",
+        "Không gửi được: " + error.message,
+        "error"
+      );
+    } finally {
+      button.disabled = !currentUser;
+      button.textContent = "Gửi đóng góp";
+    }
+  });
+
+// -----------------------------
+// STARTUP
+// -----------------------------
+
+async function initialize() {
+  updateAuthUI();
+  await loadDictionary();
+
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (!error) {
+    currentUser = data.session?.user || null;
+    updateAuthUI();
+  }
+}
+
+initialize();
 </script>
+
 </body>
 </html>
