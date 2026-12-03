@@ -252,13 +252,11 @@ async function loadContributions() {
   list.appendChild(loading);
 
   try {
-    const { data, error } = await db.rpc(
-  "review_contribution",
-  {
-    p_id: id,
-    p_decision: decision
-  }
-);
+    const { data, error } = await db
+  .from("contributions")
+  .select("id, content_type, title, content, meaning, context, category")
+  .eq("status", "pending")
+  .order("created_at", { ascending: false });
 
     if (error) throw error;
 
@@ -364,18 +362,17 @@ async function reviewContribution(id, decision, approve, reject) {
   reject.disabled = true;
 
   try {
-    const { data, error } = await db
-      .from("contributions")
-      .update({ status: decision })
-      .eq("id", id)
-      .eq("status", "pending")
-      .select("id");
+    const { data, error } = await db.rpc(
+  "review_contribution",
+  {
+    p_id: id,
+    p_decision: decision
+  }
+);
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      throw new Error("Không cập nhật được. Hãy tải lại danh sách.");
-    }
+    
 
     message(
       "statusMessage",
