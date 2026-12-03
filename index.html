@@ -1,527 +1,269 @@
-
+ 
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1020">
-<meta name="description" content="CIP - Community Intelligence Platform">
-<title>CIP — Community Intelligence Platform</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIP - Community Intelligence Platform</title>
 <style>
 :root {
-  --bg: #0b1020;
-  --panel: #151e32;
-  --panel2: #1c2942;
-  --blue: #60a5fa;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --border: #293750;
+  --bg:#08111f; --panel:#111f33; --line:#243750;
+  --text:#edf4ff; --muted:#9aacc4; --blue:#65a8ff;
+  --green:#65d6a0;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+* { box-sizing:border-box; }
 body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Arial,sans-serif; line-height:1.6;
 }
 header {
-  min-height: 70px;
-  padding: 15px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  background: rgba(11,16,32,.96);
-  z-index: 10;
+  padding:18px 6%; border-bottom:1px solid var(--line);
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px; flex-wrap:wrap;
 }
-.logo { font-size: 27px; font-weight: 800; color: var(--blue); }
-nav { display: flex; gap: 22px; }
+.logo { font-size:23px; font-weight:800; color:var(--blue); }
 nav a {
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 14px;
+  color:var(--muted); text-decoration:none; margin-left:16px;
+  font-size:14px;
 }
-nav a:hover { color: var(--blue); }
+main { max-width:1050px; margin:auto; padding:35px 20px; }
 .hero {
-  text-align: center;
-  padding: 85px 20px 65px;
+  padding:35px 25px; border:1px solid var(--line);
+  border-radius:20px; background:linear-gradient(130deg,#142c4b,#101b30);
 }
-.tag {
-  color: var(--blue);
-  letter-spacing: 2px;
-  font-size: 12px;
-  font-weight: bold;
-}
-h1 {
-  font-size: clamp(34px, 6vw, 58px);
-  line-height: 1.15;
-  max-width: 850px;
-  margin: 22px auto;
-}
-.hero p {
-  color: var(--muted);
-  max-width: 650px;
-  margin: 0 auto 28px;
-}
-.btn {
-  display: inline-block;
-  background: #2563eb;
-  color: white;
-  padding: 12px 22px;
-  border: 0;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-.btn:hover { background: #1d4ed8; }
-.section { padding: 55px 7%; scroll-margin-top: 80px; }
-.section-title { text-align: center; font-size: 29px; }
-.subtitle {
-  text-align: center;
-  color: var(--muted);
-  margin: 8px auto 30px;
-}
+h1 { font-size:clamp(28px,5vw,43px); line-height:1.2; margin:0 0 12px; }
+h2 { margin-top:35px; }
+p { color:var(--muted); }
 .grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px; margin-top:20px;
 }
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 22px;
+  padding:20px; background:var(--panel);
+  border:1px solid var(--line); border-radius:15px;
 }
-.card h3 { color: #93c5fd; margin: 8px 0; }
-.card p { color: var(--muted); font-size: 14px; }
-.symbol { font-size: 27px; }
-.dictionary {
-  max-width: 950px;
-  margin: auto;
+.card h3 { margin-top:0; }
+input,select,textarea {
+  width:100%; padding:13px; margin:7px 0 13px;
+  border:1px solid var(--line); border-radius:9px;
+  background:#0b1728; color:var(--text); font-size:15px;
 }
-.search-area {
-  display: flex;
-  gap: 10px;
-  margin: 25px 0 15px;
+button {
+  padding:11px 17px; border:0; border-radius:9px;
+  background:var(--blue); color:#071321;
+  font-weight:bold; cursor:pointer;
 }
-input, select, textarea {
-  width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 13px;
-  border-radius: 8px;
-  font: inherit;
-  outline: none;
+button:disabled { opacity:.5; cursor:not-allowed; }
+.entry { margin-top:12px; }
+.tag {
+  display:inline-block; padding:3px 9px; border-radius:20px;
+  background:#1b3657; color:#9cc8ff; font-size:12px;
 }
-input:focus, select:focus, textarea:focus {
-  border-color: var(--blue);
-}
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 22px;
-}
-.filter {
-  border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--muted);
-  border-radius: 20px;
-  padding: 7px 14px;
-  cursor: pointer;
-}
-.filter.active {
-  background: #1d4ed8;
-  color: white;
-  border-color: #1d4ed8;
-}
-.word-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-.word {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 19px;
-}
-.word-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-}
-.word h3 { font-size: 21px; color: var(--blue); }
-.category {
-  font-size: 11px;
-  color: #bfdbfe;
-  background: #1e3a5f;
-  padding: 4px 9px;
-  border-radius: 20px;
-}
-.word p { color: var(--muted); margin-top: 9px; font-size: 14px; }
-.word .context { color: #cbd5e1; }
-.empty {
-  grid-column: 1/-1;
-  text-align: center;
-  padding: 30px;
-  color: var(--muted);
-}
-.contribute {
-  max-width: 700px;
-  margin: 25px auto 0;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 23px;
-}
-.contribute h3 { margin-bottom: 15px; color: #93c5fd; }
-.field { margin: 12px 0; }
-.field label {
-  display: block;
-  color: #cbd5e1;
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-textarea { min-height: 85px; resize: vertical; }
-.notice {
-  color: #fbbf24;
-  font-size: 12px;
-  margin-top: 12px;
-}
-.about {
-  max-width: 750px;
-  margin: auto;
-  text-align: center;
-  color: var(--muted);
-}
+#connection { font-size:13px; color:var(--muted); }
 footer {
-  border-top: 1px solid var(--border);
-  text-align: center;
-  padding: 27px 15px;
-  color: #64748b;
-  font-size: 13px;
-}
-@media(max-width: 760px) {
-  header { padding: 13px 5%; }
-  nav { gap: 13px; }
-  .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .section { padding: 43px 5%; }
-}
-@media(max-width: 480px) {
-  .hero { padding: 65px 18px 45px; }
-  .hero .tag { letter-spacing: 1.2px; font-size: 10px; }
-  h1 { font-size: 35px; }
-  .hero p { font-size: 15px; }
-  .grid, .word-list { grid-template-columns: 1fr; }
-  .search-area { flex-direction: column; }
-  .section-title { font-size: 25px; }
-  nav a { font-size: 12px; }
+  text-align:center; padding:30px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:13px;
 }
 </style>
 </head>
-
 <body>
+
 <header>
   <div class="logo">CIP.</div>
   <nav>
-    <a href="#about">About</a>
-    <a href="#platform">Platform</a>
-    <a href="#dictionary">Dictionary</a>
+    <a href="#home">Trang chủ</a>
+    <a href="#dictionary">Từ điển</a>
+    <a href="#community">Cộng đồng</a>
   </nav>
 </header>
 
 <main>
-<section class="hero">
-  <div class="tag">COMMUNITY INTELLIGENCE PLATFORM</div>
-  <h1>Understanding Language Through Collective Intelligence.</h1>
+<section class="hero" id="home">
+  <span class="tag">COMMUNITY INTELLIGENCE PLATFORM</span>
+  <h1>Hiểu ngôn ngữ.<br>Kết nối cộng đồng.</h1>
   <p>
-    Nền tảng tri thức cộng đồng kết hợp AI nhằm
-    tìm hiểu ngôn ngữ, tiếng lóng và giao tiếp trực tuyến
-    thông qua kiến thức tập thể.
+    Nền tảng tri thức cộng đồng giúp khám phá tiếng lóng,
+    teencode và ngữ cảnh giao tiếp.
   </p>
-  <a class="btn" href="#dictionary">Explore Dictionary</a>
+  <p id="connection">Đang kiểm tra kết nối database...</p>
 </section>
 
-<section class="section" id="platform">
-  <h2 class="section-title">Our Ecosystem</h2>
-  <p class="subtitle">Four components of community intelligence.</p>
+<section>
+  <h2>Hệ sinh thái CIP</h2>
   <div class="grid">
-    <article class="card">
-      <div class="symbol">🌐</div>
+    <div class="card">
       <h3>Community Stories</h3>
-      <p>Không gian chia sẻ trải nghiệm và kiến thức cộng đồng.</p>
-    </article>
-    <article class="card">
-      <div class="symbol">📖</div>
+      <p>Chia sẻ kiến thức và trải nghiệm cộng đồng một cách an toàn.</p>
+    </div>
+    <div class="card">
       <h3>Teen Dictionary</h3>
-      <p>Tra cứu tiếng lóng, teencode và các cách diễn đạt.</p>
-    </article>
-    <article class="card">
-      <div class="symbol">🧠</div>
-      <h3>AI Intelligence</h3>
-      <p>Phân tích ngôn ngữ dựa trên ngữ cảnh sử dụng.</p>
-    </article>
-    <article class="card">
-      <div class="symbol">📊</div>
+      <p>Tra cứu tiếng lóng, teencode và các biến thể ngôn ngữ.</p>
+    </div>
+    <div class="card">
+      <h3>Context Intelligence</h3>
+      <p>Khám phá ý nghĩa ngôn ngữ theo từng ngữ cảnh.</p>
+    </div>
+    <div class="card">
       <h3>Knowledge Map</h3>
-      <p>Tổ chức và xác minh tri thức do cộng đồng đóng góp.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="dictionary">
-  <h2 class="section-title">Teen Dictionary</h2>
-  <p class="subtitle">
-    Khám phá cách diễn đạt và ý nghĩa theo ngữ cảnh.
-  </p>
-
-  <div class="dictionary">
-    <div class="search-area">
-      <input id="search" type="search"
-        placeholder="Tìm từ, ví dụ: ko, flex, slay...">
-      <select id="sort">
-        <option value="all">Tất cả chủ đề</option>
-        <option value="chat">Nhắn tin</option>
-        <option value="slang">Tiếng lóng</option>
-        <option value="internet">Internet</option>
-      </select>
-    </div>
-
-    <div class="filters">
-      <button class="filter active" data-filter="all">Tất cả</button>
-      <button class="filter" data-filter="chat">Nhắn tin</button>
-      <button class="filter" data-filter="slang">Tiếng lóng</button>
-      <button class="filter" data-filter="internet">Internet</button>
-    </div>
-
-    <div class="word-list" id="wordList"></div>
-
-    <div class="contribute">
-      <h3>Đóng góp từ mới</h3>
-      <form id="wordForm">
-        <div class="field">
-          <label for="newWord">Từ hoặc cụm từ</label>
-          <input id="newWord" maxlength="50" required
-            placeholder="Ví dụ: một từ mới">
-        </div>
-        <div class="field">
-          <label for="meaning">Ý nghĩa bạn biết</label>
-          <textarea id="meaning" maxlength="300" required
-            placeholder="Giải thích ý nghĩa..."></textarea>
-        </div>
-        <div class="field">
-          <label for="example">Ngữ cảnh sử dụng</label>
-          <textarea id="example" maxlength="300"
-            placeholder="Từ này thường được dùng khi nào?"></textarea>
-        </div>
-        <div class="field">
-          <label for="newCategory">Chủ đề</label>
-          <select id="newCategory">
-            <option value="chat">Nhắn tin</option>
-            <option value="slang">Tiếng lóng</option>
-            <option value="internet">Internet</option>
-          </select>
-        </div>
-        <button class="btn" type="submit">Lưu đóng góp</button>
-      </form>
-      <p class="notice">
-        Bản thử nghiệm: đóng góp chỉ được lưu trên trình duyệt
-        hiện tại, chưa gửi lên máy chủ hoặc công khai cho người khác.
-      </p>
-      <p id="formMessage" aria-live="polite"></p>
+      <p>Hệ thống hóa tri thức được cộng đồng đóng góp.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="about">
-  <h2 class="section-title">About CIP</h2>
-  <p class="about">
-    CIP is an independent community-driven project.
-    Its goal is to build a shared knowledge platform
-    through responsible contributions and contextual AI.
-  </p>
+<section id="dictionary">
+  <h2>Teen Dictionary</h2>
+  <p>Dữ liệu được tải từ Supabase. Chỉ hiển thị mục đã được duyệt.</p>
+
+  <input id="search" placeholder="Tìm từ lóng hoặc teencode...">
+
+  <select id="category">
+    <option value="">Tất cả danh mục</option>
+    <option value="chat">Nhắn tin</option>
+    <option value="internet">Internet</option>
+    <option value="slang">Tiếng lóng</option>
+    <option value="other">Khác</option>
+  </select>
+
+  <div id="entries">
+    <p>Đang tải dữ liệu...</p>
+  </div>
+</section>
+
+<section id="community">
+  <h2>Đóng góp cho CIP</h2>
+  <div class="card">
+    <p>
+      Chức năng gửi dữ liệu lên máy chủ đang được phát triển.
+      Hiện tại biểu mẫu chưa gửi hoặc lưu thông tin lên Supabase.
+    </p>
+    <input disabled placeholder="Từ hoặc cụm từ">
+    <textarea disabled placeholder="Ý nghĩa và ngữ cảnh"></textarea>
+    <button disabled>Đang phát triển</button>
+  </div>
 </section>
 </main>
 
 <footer>
-  © 2026 Community Intelligence Platform · CIP
-  <br>Community knowledge. Contextual understanding.
+  CIP – Community Intelligence Platform · Prototype 0.3
 </footer>
 
 <script>
-const initialWords = [
-  {
-    word: "ko",
-    meaning: "Cách viết tắt của từ không.",
-    context: "Thường xuất hiện trong tin nhắn nhanh.",
-    category: "chat"
-  },
-  {
-    word: "ib",
-    meaning: "Viết tắt của inbox, nghĩa là nhắn tin riêng.",
-    context: "Ví dụ: Bạn có thể ib mình để trao đổi.",
-    category: "chat"
-  },
-  {
-    word: "flex",
-    meaning: "Khoe hoặc thể hiện một điều gì đó.",
-    context: "Có thể mang nghĩa vui vẻ hoặc khoe khoang tùy tình huống.",
-    category: "slang"
-  },
-  {
-    word: "slay",
-    meaning: "Lời khen dành cho điều gì đó ấn tượng hoặc nổi bật.",
-    context: "Ý nghĩa phụ thuộc vào cách nói và mối quan hệ giữa người giao tiếp.",
-    category: "slang"
-  },
-  {
-    word: "lowkey",
-    meaning: "Diễn tả điều gì đó một cách kín đáo hoặc ở mức độ nhẹ.",
-    context: "Thường được dùng trong giao tiếp trực tuyến.",
-    category: "internet"
-  },
-  {
-    word: "ảo ma",
-    meaning: "Diễn tả điều gì đó bất ngờ, khó tin hoặc kỳ lạ.",
-    context: "Có thể dùng để đùa vui hoặc thể hiện sự ngạc nhiên.",
-    category: "slang"
-  }
-];
+const SUPABASE_URL = "https://nlaprbfbtoirkrytniwh.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_gRC_wosO_09EhuAwJ6A6hA_MB-YY4ZK";
 
-const labels = {
-  chat: "Nhắn tin",
-  slang: "Tiếng lóng",
-  internet: "Internet"
-};
-
-const storageKey = "cip_dictionary_contributions";
+let dictionary = [];
 
 function normalize(value) {
-  return value.toLocaleLowerCase("vi")
+  return String(value || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d")
-    .trim();
+    .replace(/đ/g, "d").replace(/Đ/g, "D")
+    .toLowerCase().trim();
 }
 
-function getCustomWords() {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey)) || [];
-  } catch {
-    return [];
-  }
-}
+async function loadDictionary() {
+  const status = document.getElementById("connection");
+  const container = document.getElementById("entries");
 
-function renderWords() {
-  const query = normalize(document.getElementById("search").value);
-  const category = document.getElementById("sort").value;
-  const list = document.getElementById("wordList");
-  const words = [...initialWords, ...getCustomWords()];
-
-  const filtered = words.filter(item => {
-    const text = normalize(
-      item.word + " " + item.meaning + " " + item.context
-    );
-    return text.includes(query) &&
-      (category === "all" || item.category === category);
-  });
-
-  list.innerHTML = "";
-
-  if (!filtered.length) {
-    list.innerHTML =
-      '<div class="empty">Không tìm thấy từ phù hợp.</div>';
+  if (SUPABASE_URL.includes("YOUR_PROJECT_URL") ||
+      SUPABASE_KEY.includes("YOUR_PUBLISHABLE_KEY")) {
+    status.textContent = "Chưa cấu hình thông tin Supabase.";
+    container.textContent = "Vui lòng cấu hình kết nối database.";
     return;
   }
 
-  filtered.forEach(item => {
-    const article = document.createElement("article");
-    article.className = "word";
+  try {
+    const endpoint =
+      SUPABASE_URL.replace(/\/$/, "") +
+      "/rest/v1/dictionary_entries" +
+      "?select=id,term,meaning,context,category,example" +
+      "&status=eq.approved&order=term.asc";
 
-    const top = document.createElement("div");
-    top.className = "word-top";
+    const response = await fetch(endpoint, {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + SUPABASE_KEY
+      }
+    });
 
-    const heading = document.createElement("h3");
-    heading.textContent = item.word;
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
 
-    const tag = document.createElement("span");
-    tag.className = "category";
-    tag.textContent = labels[item.category] || "Đóng góp";
+    dictionary = await response.json();
+    status.textContent = "Đã kết nối Supabase · " +
+      dictionary.length + " mục từ đã duyệt.";
+    renderDictionary();
+
+  } catch (error) {
+    status.textContent = "Không thể kết nối database.";
+    container.textContent =
+      "Lỗi tải dữ liệu: " + error.message;
+  }
+}
+
+function renderDictionary() {
+  const query = normalize(document.getElementById("search").value);
+  const category = document.getElementById("category").value;
+  const container = document.getElementById("entries");
+
+  const results = dictionary.filter(item => {
+    const text = normalize(
+      item.term + " " + item.meaning + " " +
+      (item.context || "") + " " + (item.example || "")
+    );
+    return text.includes(query) &&
+      (!category || item.category === category);
+  });
+
+  container.replaceChildren();
+
+  if (!results.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Chưa tìm thấy mục từ phù hợp.";
+    container.appendChild(empty);
+    return;
+  }
+
+  results.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card entry";
+
+    const title = document.createElement("h3");
+    title.textContent = item.term;
 
     const meaning = document.createElement("p");
     meaning.textContent = item.meaning;
 
-    const context = document.createElement("p");
-    context.className = "context";
-    context.textContent = "Ngữ cảnh: " + (item.context || "Chưa có");
+    card.append(title, meaning);
 
-    top.append(heading, tag);
-    article.append(top, meaning, context);
-    list.appendChild(article);
+    if (item.context) {
+      const context = document.createElement("p");
+      context.textContent = "Ngữ cảnh: " + item.context;
+      card.appendChild(context);
+    }
+
+    if (item.example) {
+      const example = document.createElement("p");
+      example.textContent = "Ví dụ: " + item.example;
+      card.appendChild(example);
+    }
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = item.category || "other";
+    card.appendChild(tag);
+
+    container.appendChild(card);
   });
 }
 
 document.getElementById("search")
-  .addEventListener("input", renderWords);
+  .addEventListener("input", renderDictionary);
+document.getElementById("category")
+  .addEventListener("change", renderDictionary);
 
-document.getElementById("sort")
-  .addEventListener("change", event => {
-    document.querySelectorAll(".filter").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.filter === event.target.value
-      );
-    });
-    renderWords();
-  });
-
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    document.getElementById("sort").value = button.dataset.filter;
-    document.querySelectorAll(".filter").forEach(item => {
-      item.classList.toggle("active", item === button);
-    });
-    renderWords();
-  });
-});
-
-document.getElementById("wordForm")
-  .addEventListener("submit", event => {
-    event.preventDefault();
-
-    const item = {
-      word: document.getElementById("newWord").value.trim(),
-      meaning: document.getElementById("meaning").value.trim(),
-      context: document.getElementById("example").value.trim(),
-      category: document.getElementById("newCategory").value
-    };
-
-    if (!item.word || !item.meaning) return;
-
-    const existing = getCustomWords();
-    existing.push(item);
-
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(existing));
-      document.getElementById("formMessage").textContent =
-        "Đã lưu đóng góp trên trình duyệt này.";
-      document.getElementById("wordForm").reset();
-      renderWords();
-    } catch {
-      document.getElementById("formMessage").textContent =
-        "Không thể lưu. Bộ nhớ trình duyệt có thể đã đầy.";
-    }
-  });
-
-renderWords();
+loadDictionary();
 </script>
 </body>
 </html>
