@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIP Admin</title>
+<style>
+:root {
+  --bg:#08111f;
+  --panel:#111f33;
+  --line:#243750;
+  --text:#edf4ff;
+  --muted:#9aacc4;
+  --blue:#65a8ff;
+  --green:#65d6a0;
+  --red:#ff8585;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:18px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+main {
+  max-width:850px;
+  margin:auto;
+}
+header {
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+  margin-bottom:25px;
+}
+.logo {
+  color:var(--blue);
+  font-size:25px;
+  font-weight:bold;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin:15px 0;
+  overflow-wrap:anywhere;
+}
+h1 { font-size:27px; }
+h2 { font-size:20px; }
+p { color:var(--muted); }
+input {
+  width:100%;
+  padding:13px;
+  margin:7px 0 14px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#0b1728;
+  color:var(--text);
+  font-size:16px;
+}
+button {
+  padding:11px 16px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:#071321;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px;
+}
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+.reject { background:#542d3b; color:white; }
+.approve { background:#65d6a0; color:#071321; }
+.secondary { background:#29415f; color:white; }
+.tag {
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:20px;
+  background:#1b3657;
+  color:#9cc8ff;
+  font-size:12px;
+}
+.message { color:var(--muted); }
+.success { color:var(--green); }
+.error { color:var(--red); }
+.hidden { display:none; }
+.small { font-size:13px; }
+.actions { margin-top:15px; }
+</style>
+</head>
+<body>
+
+<main>
+<header>
+  <div class="logo">CIP. / ADMIN</div>
+  <p>Community Intelligence Platform · Moderation</p>
+</header>
+
+<section id="loginPanel" class="card">
+  <h1>Quản trị viên</h1>
+  <p>Đăng nhập bằng tài khoản QTV đã được cấp quyền.</p>
+
+  <label for="email">Email</label>
+  <input id="email" type="email" autocomplete="username"
+    placeholder="Email quản trị">
+
+  <label for="password">Mật khẩu</label>
+  <input id="password" type="password"
+    autocomplete="current-password"
+    placeholder="Mật khẩu">
+
+  <button id="loginButton">Đăng nhập</button>
+  <p id="loginMessage" class="message" aria-live="polite"></p>
+</section>
+
+<section id="adminPanel" class="hidden">
+  <div class="card">
+    <h1>Bảng điều khiển</h1>
+    <p id="adminEmail"></p>
+    <button id="refreshButton" class="secondary">
+      Tải lại danh sách
+    </button>
+    <button id="logoutButton" class="secondary">
+      Đăng xuất
+    </button>
+    <p id="statusMessage" class="message"
+      aria-live="polite"></p>
+  </div>
+
+  <h2>Đóng góp đang chờ duyệt</h2>
+  <div id="contributionList">
+    <p>Đang tải...</p>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://nlaprbfbtoirkrytniwh.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_gRC_wosO_09EhuAwJ6A6hA_MB-YY4ZK";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+let isAdmin = false;
+
+const loginPanel = document.getElementById("loginPanel");
+const adminPanel = document.getElementById("adminPanel");
+const list = document.getElementById("contributionList");
+
+function message(id, text, type = "") {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "message " + type;
+}
+
+function showAdmin(user) {
+  currentUser = user;
+  isAdmin = user?.app_metadata?.role === "qtv";
+
+  if (isAdmin) {
+    loginPanel.classList.add("hidden");
+    adminPanel.classList.remove("hidden");
+
+    document.getElementById("adminEmail").textContent =
+      "Tài khoản QTV: " + (user.email || "");
+
+    loadContributions();
+  } else {
+    loginPanel.classList.remove("hidden");
+    adminPanel.classList.add("hidden");
+
+    message(
+      "loginMessage",
+      "Tài khoản này chưa được cấp quyền QTV.",
+      "error"
+    );
+  }
+}
+
+async function login() {
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  if (!email || !password) {
+    message("loginMessage", "Vui lòng nhập email và mật khẩu.", "error");
+    return;
+  }
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+
+  try {
+    const { data, error } =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    if (data.user) showAdmin(data.user);
+
+  } catch (error) {
+    message("loginMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    message("statusMessage", error.message, "error");
+    return;
+  }
+
+  currentUser = null;
+  isAdmin = false;
+
+  adminPanel.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+  list.replaceChildren();
+
+  message("loginMessage", "Đã đăng xuất.");
+}
+
+async function loadContributions() {
+  if (!isAdmin) return;
+
+  list.replaceChildren();
+
+  const loading = document.createElement("p");
+  loading.textContent = "Đang tải đóng góp...";
+  list.appendChild(loading);
+
+  try {
+    const { data, error } = await db
+      .from("contributions")
+      .select(
+        "id,content_type,title,content,meaning,context,category,status,created_at"
+      )
+      .eq("status", "pending")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "Hiện chưa có đóng góp chờ duyệt.";
+      list.appendChild(empty);
+      message("statusMessage", "Đã tải danh sách thành công.", "success");
+      return;
+    }
+
+    data.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const title = document.createElement("h2");
+      title.textContent = item.title || "Không có tiêu đề";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent =
+        item.content_type === "story"
+          ? "Câu chuyện"
+          : "Tiếng lóng / Teencode";
+
+      const content = document.createElement("p");
+      content.textContent = "Nội dung: " + (item.content || "");
+
+      const meaning = document.createElement("p");
+      meaning.textContent =
+        "Ý nghĩa: " + (item.meaning || "Chưa cung cấp");
+
+      const context = document.createElement("p");
+      context.textContent =
+        "Ngữ cảnh: " + (item.context || "Chưa cung cấp");
+
+      const category = document.createElement("p");
+      category.textContent =
+        "Danh mục: " + (item.category || "Khác");
+
+      const id = document.createElement("p");
+      id.className = "small";
+      id.textContent = "Mã đóng góp: " + item.id;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const approve = document.createElement("button");
+      approve.className = "approve";
+      approve.textContent = "Duyệt";
+
+      const reject = document.createElement("button");
+      reject.className = "reject";
+      reject.textContent = "Từ chối";
+
+      approve.addEventListener("click", () =>
+        reviewContribution(item.id, "approved", approve, reject)
+      );
+
+      reject.addEventListener("click", () =>
+        reviewContribution(item.id, "rejected", approve, reject)
+      );
+
+      actions.append(approve, reject);
+
+      card.append(
+        title, tag, content, meaning,
+        context, category, id, actions
+      );
+
+      list.appendChild(card);
+    });
+
+    message(
+      "statusMessage",
+      "Có " + data.length + " đóng góp đang chờ duyệt.",
+      "success"
+    );
+
+  } catch (error) {
+    list.replaceChildren();
+    message(
+      "statusMessage",
+      "Không tải được dữ liệu: " + error.message,
+      "error"
+    );
+  }
+}
+
+async function reviewContribution(id, decision, approve, reject) {
+  if (!isAdmin) return;
+
+  const label =
+    decision === "approved" ? "duyệt" : "từ chối";
+
+  if (!confirm("Bạn chắc chắn muốn " + label + " đóng góp #" + id + "?")) {
+    return;
+  }
+
+  approve.disabled = true;
+  reject.disabled = true;
+
+  try {
+    const { data, error } = await db
+      .from("contributions")
+      .update({ status: decision })
+      .eq("id", id)
+      .eq("status", "pending")
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error("Không cập nhật được. Hãy tải lại danh sách.");
+    }
+
+    message(
+      "statusMessage",
+      "Đã " + label + " đóng góp #" + id + ".",
+      "success"
+    );
+
+    await loadContributions();
+
+  } catch (error) {
+    message(
+      "statusMessage",
+      "Lỗi: " + error.message,
+      "error"
+    );
+
+    approve.disabled = false;
+    reject.disabled = false;
+  }
+}
+
+document.getElementById("loginButton")
+  .addEventListener("click", login);
+
+document.getElementById("logoutButton")
+  .addEventListener("click", logout);
+
+document.getElementById("refreshButton")
+  .addEventListener("click", loadContributions);
+
+db.auth.onAuthStateChange((_event, session) => {
+  if (session?.user) {
+    showAdmin(session.user);
+  } else {
+    currentUser = null;
+    isAdmin = false;
+    adminPanel.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+  }
+});
+
+async function initialize() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    message("loginMessage", error.message, "error");
+    return;
+  }
+
+  if (data.session?.user) {
+    showAdmin(data.session.user);
+  }
+}
+
+initialize();
+</script>
+
+</body>
+</html>
