@@ -173,11 +173,15 @@ async function loadDictionary() {
   }
 
   try {
-    const endpoint =
-      SUPABASE_URL.replace(/\/$/, "") +
-      "/rest/v1/dictionary_entries" +
-      "?select=id,term,meaning,context,category,example" +
-      "&status=eq.approved&order=term.asc";
+    const baseURL = SUPABASE_URL
+  .replace(/\/+$/, "")
+  .replace(/\/rest\/v1$/, "");
+
+const endpoint =
+  baseURL +
+  "/rest/v1/dictionary_entries" +
+  "?select=id,term,meaning,context,category,example" +
+  "&status=eq.approved&order=term.asc";
 
     const response = await fetch(endpoint, {
       headers: {
