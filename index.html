@@ -210,11 +210,27 @@ footer {
   </div>
 </section>
 
+<section id="communityPosts">
+  <h2>Đóng góp từ cộng đồng</h2>
+  <p>
+    Khám phá những từ ngữ và câu chuyện đã được cộng đồng
+    đóng góp và QTV kiểm duyệt.
+  </p>
+
+  <button id="refreshContributions" class="secondary">
+    Làm mới danh sách
+  </button>
+
+  <div id="approvedContributions">
+    <p>Đang tải đóng góp...</p>
+  </div>
+</section>
+
 <section id="account">
   <h2>Tài khoản cộng đồng</h2>
 
   <div class="card" id="authPanel">
-    <p>Đăng nhập hoặc tạo tài khoản để gửi đóng góp.</p>
+    <p>Đăng nhập hoặc tạo tài khoản nếu bạn muốn sử dụng tài khoản CIP.</p>
 
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="email"
@@ -243,12 +259,12 @@ footer {
 
   <div class="card">
     <p>
-      Đóng góp từ ngữ hoặc chia sẻ câu chuyện để xây dựng
-      kho tri thức cộng đồng.
+      Bạn có thể đóng góp từ ngữ hoặc chia sẻ câu chuyện
+      mà không cần đăng nhập.
     </p>
 
     <p id="contributionNotice" class="message">
-      Bạn cần đăng nhập để gửi đóng góp.
+      Bạn có thể gửi đóng góp ẩn danh mà không cần đăng nhập.
     </p>
 
     <form id="contributionForm">
@@ -261,11 +277,12 @@ footer {
 
       <label for="contributionTitle">Tiêu đề hoặc từ ngữ</label>
       <input id="contributionTitle" maxlength="150"
-        placeholder="Ví dụ: lowkey">
+        placeholder="Ví dụ: lowkey" required>
 
       <label for="contributionContent">Nội dung</label>
       <textarea id="contributionContent" maxlength="5000"
-        placeholder="Mô tả nội dung hoặc kể câu chuyện..."></textarea>
+        placeholder="Mô tả nội dung hoặc kể câu chuyện..."
+        required></textarea>
 
       <label for="contributionMeaning">Ý nghĩa (nếu có)</label>
       <textarea id="contributionMeaning" maxlength="2000"
@@ -296,8 +313,8 @@ footer {
       của bản thân và người khác.
     </p>
     <p>
-      Đóng góp sẽ ở trạng thái chờ duyệt. Không có nghĩa là
-      nội dung sẽ được công khai ngay sau khi gửi.
+      Đóng góp sẽ ở trạng thái chờ duyệt.
+      Nội dung chỉ được công khai sau khi QTV kiểm duyệt.
     </p>
   </div>
 </section>
@@ -305,7 +322,7 @@ footer {
 </main>
 
 <footer>
-  CIP – Community Intelligence Platform · Prototype 0.4
+  CIP – Community Intelligence Platform · Prototype 0.5
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -368,10 +385,7 @@ async function loadDictionary() {
 
     dictionary = await response.json();
 
-    status.textContent =
-      "Đã kết nối Supabase · " +
-      dictionary.length +
-      " mục từ đã duyệt.";
+    status.textContent = "Đã kết nối Supabase.";
 
     renderDictionary();
 
@@ -420,7 +434,7 @@ function renderDictionary() {
     title.textContent = item.term;
 
     const meaning = document.createElement("p");
-    meaning.textContent = item.meaning;
+    meaning.textContent = item.meaning || "";
 
     card.append(title, meaning);
 
@@ -452,6 +466,90 @@ document.getElementById("category")
   .addEventListener("change", renderDictionary);
 
 // -----------------------------
+// APPROVED COMMUNITY CONTRIBUTIONS
+// -----------------------------
+
+async function loadApprovedContributions() {
+  const container =
+    document.getElementById("approvedContributions");
+
+  container.textContent = "Đang tải đóng góp...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("contributions")
+      .select(
+        "id,content_type,title,content,meaning,context,category,created_at"
+      )
+      .eq("status", "approved")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent =
+        "Chưa có đóng góp nào được công khai.";
+      container.appendChild(empty);
+      return;
+    }
+
+    data.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card entry";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title || "Đóng góp cộng đồng";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent =
+        item.content_type === "slang"
+          ? "Tiếng lóng / Teencode"
+          : "Câu chuyện cộng đồng";
+
+      const content = document.createElement("p");
+      content.textContent = item.content || "";
+
+      card.append(title, tag, content);
+
+      if (item.context) {
+        const context = document.createElement("p");
+        context.textContent = "Ngữ cảnh: " + item.context;
+        card.appendChild(context);
+      }
+
+      if (
+        item.content_type === "slang" &&
+        item.meaning &&
+        item.meaning !== item.content
+      ) {
+        const meaning = document.createElement("p");
+        meaning.textContent = "Ý nghĩa: " + item.meaning;
+        card.appendChild(meaning);
+      }
+
+      if (item.category) {
+        const category = document.createElement("p");
+        category.textContent = "Danh mục: " + item.category;
+        card.appendChild(category);
+      }
+
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    container.textContent =
+      "Không tải được đóng góp: " + error.message;
+  }
+}
+
+document.getElementById("refreshContributions")
+  .addEventListener("click", loadApprovedContributions);
+
+// -----------------------------
 // AUTHENTICATION
 // -----------------------------
 
@@ -473,18 +571,18 @@ function updateAuthUI() {
       "Bạn đã đăng nhập. Có thể gửi đóng góp.";
 
     notice.className = "message success";
-    submitButton.disabled = false;
 
   } else {
     authPanel.classList.remove("hidden");
     userPanel.classList.add("hidden");
 
     notice.textContent =
-      "Bạn cần đăng nhập để gửi đóng góp.";
+      "Bạn có thể gửi đóng góp ẩn danh mà không cần đăng nhập.";
 
     notice.className = "message";
-    submitButton.disabled = true;
   }
+
+  submitButton.disabled = false;
 }
 
 async function signUp() {
@@ -606,15 +704,6 @@ document.getElementById("contributionForm")
   .addEventListener("submit", async event => {
     event.preventDefault();
 
-    if (!currentUser) {
-      showMessage(
-        "submitMessage",
-        "Bạn cần đăng nhập trước.",
-        "error"
-      );
-      return;
-    }
-
     const contentType =
       document.getElementById("contentType").value;
 
@@ -680,7 +769,7 @@ document.getElementById("contributionForm")
 
       showMessage(
         "submitMessage",
-        "Đã gửi đóng góp. Nội dung đang chờ kiểm duyệt.",
+        "Đã gửi đóng góp thành công. Nội dung đang chờ QTV kiểm duyệt.",
         "success"
       );
 
@@ -693,7 +782,7 @@ document.getElementById("contributionForm")
         "error"
       );
     } finally {
-      button.disabled = !currentUser;
+      button.disabled = false;
       button.textContent = "Gửi đóng góp";
     }
   });
@@ -704,7 +793,11 @@ document.getElementById("contributionForm")
 
 async function initialize() {
   updateAuthUI();
-  await loadDictionary();
+
+  await Promise.all([
+    loadDictionary(),
+    loadApprovedContributions()
+  ]);
 
   const { data, error } =
     await supabaseClient.auth.getSession();
