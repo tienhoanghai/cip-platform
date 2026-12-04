@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -109,6 +108,42 @@ button:disabled {
   cursor:not-allowed;
 }
 .entry { margin-top:12px; }
+.like-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.like-button {
+  background:#243c5a;
+  color:var(--text);
+}
+.like-button.liked {
+  background:#5a3040;
+  color:#ffd5df;
+}
+.community-meaning-box {
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.community-meaning-item {
+  margin:10px 0;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#0c192b;
+}
+.community-meaning-form {
+  margin-top:14px;
+  padding:13px;
+  border:1px dashed var(--line);
+  border-radius:10px;
+}
+.community-meaning-form textarea {
+  min-height:75px;
+}
 .tag {
   display:inline-block;
   padding:3px 9px;
@@ -322,7 +357,7 @@ footer {
 </main>
 
 <footer>
-  CIP – Community Intelligence Platform · Prototype 0.5
+  CIP – Community Intelligence Platform · Prototype 0.6
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -339,6 +374,7 @@ const supabaseClient = window.supabase.createClient(
 );
 
 let dictionary = [];
+let communityMeanings = [];
 let currentUser = null;
 
 function normalize(value) {
@@ -384,6 +420,7 @@ async function loadDictionary() {
     }
 
     dictionary = await response.json();
+    await loadApprovedMeanings();
 
     status.textContent = "Đã kết nối Supabase.";
 
@@ -393,6 +430,22 @@ async function loadDictionary() {
     status.textContent = "Không thể kết nối database.";
     container.textContent = "Lỗi tải dữ liệu: " + error.message;
   }
+}
+
+async function loadApprovedMeanings() {
+  const { data, error } = await supabaseClient
+    .from("community_meanings")
+    .select("id,dictionary_entry_id,meaning,context,example,created_at")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    communityMeanings = [];
+    console.error("Không tải được ý nghĩa cộng đồng:", error.message);
+    return;
+  }
+
+  communityMeanings = data || [];
 }
 
 function renderDictionary() {
@@ -455,8 +508,143 @@ function renderDictionary() {
     tag.textContent = item.category || "other";
 
     card.appendChild(tag);
+
+    const relatedMeanings = communityMeanings.filter(
+      suggestion => String(suggestion.dictionary_entry_id) === String(item.id)
+    );
+
+    const communityBox = document.createElement("div");
+    communityBox.className = "community-meaning-box";
+
+    const communityTitle = document.createElement("h4");
+    communityTitle.textContent = "Ý nghĩa khác từ cộng đồng";
+    communityBox.appendChild(communityTitle);
+
+    if (relatedMeanings.length) {
+      relatedMeanings.forEach(suggestion => {
+        const suggestionCard = document.createElement("div");
+        suggestionCard.className = "community-meaning-item";
+
+        const suggestionMeaning = document.createElement("p");
+        suggestionMeaning.textContent = suggestion.meaning;
+        suggestionCard.appendChild(suggestionMeaning);
+
+        if (suggestion.context) {
+          const suggestionContext = document.createElement("p");
+          suggestionContext.textContent = "Ngữ cảnh: " + suggestion.context;
+          suggestionCard.appendChild(suggestionContext);
+        }
+
+        if (suggestion.example) {
+          const suggestionExample = document.createElement("p");
+          suggestionExample.textContent = "Ví dụ: " + suggestion.example;
+          suggestionCard.appendChild(suggestionExample);
+        }
+
+        communityBox.appendChild(suggestionCard);
+      });
+    } else {
+      const none = document.createElement("p");
+      none.textContent = "Chưa có ý nghĩa cộng đồng nào được duyệt.";
+      communityBox.appendChild(none);
+    }
+
+    const proposalForm = document.createElement("form");
+    proposalForm.className = "community-meaning-form";
+
+    const proposalIntro = document.createElement("p");
+    proposalIntro.textContent = "Bạn biết cách hiểu khác? Hãy đề xuất để cộng đồng bổ sung.";
+
+    const proposalMeaning = document.createElement("textarea");
+    proposalMeaning.name = "meaning";
+    proposalMeaning.maxLength = 2000;
+    proposalMeaning.required = true;
+    proposalMeaning.placeholder = "Ý nghĩa khác của từ này...";
+    proposalMeaning.setAttribute("aria-label", "Ý nghĩa đề xuất");
+
+    const proposalContext = document.createElement("input");
+    proposalContext.name = "context";
+    proposalContext.maxLength = 500;
+    proposalContext.placeholder = "Ngữ cảnh (không bắt buộc)";
+    proposalContext.setAttribute("aria-label", "Ngữ cảnh đề xuất");
+
+    const proposalExample = document.createElement("textarea");
+    proposalExample.name = "example";
+    proposalExample.maxLength = 1000;
+    proposalExample.placeholder = "Ví dụ (không bắt buộc)";
+    proposalExample.setAttribute("aria-label", "Ví dụ đề xuất");
+
+    const proposalButton = document.createElement("button");
+    proposalButton.type = "submit";
+    proposalButton.textContent = "Gửi ý nghĩa đề xuất";
+
+    const proposalStatus = document.createElement("p");
+    proposalStatus.className = "message";
+    proposalStatus.setAttribute("aria-live", "polite");
+
+    proposalForm.append(
+      proposalIntro,
+      proposalMeaning,
+      proposalContext,
+      proposalExample,
+      proposalButton,
+      proposalStatus
+    );
+
+    proposalForm.addEventListener("submit", event => {
+      event.preventDefault();
+      submitCommunityMeaning(
+        item.id,
+        proposalForm,
+        proposalButton,
+        proposalStatus
+      );
+    });
+
+    communityBox.appendChild(proposalForm);
+    card.appendChild(communityBox);
     container.appendChild(card);
   });
+}
+
+async function submitCommunityMeaning(entryId, form, button, statusElement) {
+  const meaning = form.elements.namedItem("meaning").value.trim();
+  const context = form.elements.namedItem("context").value.trim();
+  const example = form.elements.namedItem("example").value.trim();
+
+  if (!meaning) {
+    statusElement.textContent = "Vui lòng nhập ý nghĩa đề xuất.";
+    statusElement.className = "message error";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Đang gửi...";
+
+  try {
+    const { error } = await supabaseClient
+      .from("community_meanings")
+      .insert({
+        dictionary_entry_id: entryId,
+        meaning,
+        context: context || null,
+        example: example || null
+      });
+
+    if (error) throw error;
+
+    form.reset();
+    statusElement.textContent =
+      "Đã gửi đề xuất. Ý nghĩa sẽ chỉ hiển thị sau khi QTV duyệt.";
+    statusElement.className = "message success";
+
+  } catch (error) {
+    statusElement.textContent = "Không gửi được: " + error.message;
+    statusElement.className = "message error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Gửi ý nghĩa đề xuất";
+  }
 }
 
 document.getElementById("search")
@@ -486,12 +674,26 @@ async function loadApprovedContributions() {
 
     if (error) throw error;
 
+    let likeMap = new Map();
+    let likeDataAvailable = true;
+
+    const { data: likeRows, error: likeError } =
+      await supabaseClient.rpc("get_contribution_like_counts");
+
+    if (likeError) {
+      likeDataAvailable = false;
+      console.error("Không tải được số lượt thích:", likeError.message);
+    } else {
+      likeMap = new Map(
+        (likeRows || []).map(row => [String(row.contribution_id), row])
+      );
+    }
+
     container.replaceChildren();
 
     if (!data || data.length === 0) {
       const empty = document.createElement("p");
-      empty.textContent =
-        "Chưa có đóng góp nào được công khai.";
+      empty.textContent = "Chưa có đóng góp nào được công khai.";
       container.appendChild(empty);
       return;
     }
@@ -537,6 +739,79 @@ async function loadApprovedContributions() {
         card.appendChild(category);
       }
 
+      const likeRow = document.createElement("div");
+      likeRow.className = "like-row";
+
+      const initialLike = likeMap.get(String(item.id));
+      let likeCount = Number(initialLike?.like_count || 0);
+      let likedByMe = Boolean(initialLike?.liked_by_me);
+
+      const likeButton = document.createElement("button");
+      likeButton.type = "button";
+      likeButton.className = "like-button" + (likedByMe ? " liked" : "");
+
+      const likeStatus = document.createElement("span");
+      likeStatus.className = "message";
+
+      function updateLikeButton() {
+        likeButton.className = "like-button" + (likedByMe ? " liked" : "");
+        if (!likeDataAvailable) {
+          likeButton.textContent = "❤️ Lượt thích chưa tải được";
+        } else if (!currentUser) {
+          likeButton.textContent = "❤️ " + likeCount + " · Đăng nhập để thích";
+        } else {
+          likeButton.textContent =
+            "❤️ " + likeCount + (likedByMe ? " · Đã thích" : " · Thích");
+        }
+      }
+
+      updateLikeButton();
+
+      likeButton.addEventListener("click", async () => {
+        if (!currentUser) {
+          showMessage(
+            "authMessage",
+            "Bạn cần đăng nhập để thích bài đóng góp.",
+            "error"
+          );
+          document.getElementById("account").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+          return;
+        }
+
+        likeButton.disabled = true;
+        likeStatus.textContent = "Đang cập nhật...";
+
+        try {
+          const { data: result, error: toggleError } =
+            await supabaseClient.rpc("toggle_contribution_like", {
+              p_contribution_id: item.id
+            });
+
+          if (toggleError) throw toggleError;
+
+          const updated = Array.isArray(result) ? result[0] : result;
+          if (!updated) throw new Error("Không nhận được kết quả cập nhật lượt thích.");
+
+          likeCount = Number(updated.like_count || 0);
+          likedByMe = Boolean(updated.liked_by_me);
+          likeDataAvailable = true;
+          updateLikeButton();
+          likeStatus.textContent = "Đã cập nhật.";
+          likeStatus.className = "message success";
+
+        } catch (error) {
+          likeStatus.textContent = "Lỗi: " + error.message;
+          likeStatus.className = "message error";
+        } finally {
+          likeButton.disabled = false;
+        }
+      });
+
+      likeRow.append(likeButton, likeStatus);
+      card.appendChild(likeRow);
       container.appendChild(card);
     });
 
@@ -693,6 +968,7 @@ supabaseClient.auth.onAuthStateChange(
   (_event, session) => {
     currentUser = session?.user || null;
     updateAuthUI();
+    loadApprovedContributions();
   }
 );
 
