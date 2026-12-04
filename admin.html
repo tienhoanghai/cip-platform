@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CIP Admin</title>
+<title>CIP Admin 0.6</title>
 <style>
 :root {
   --bg:#08111f;
@@ -25,20 +25,13 @@ body {
   font-family:Arial,sans-serif;
   line-height:1.6;
 }
-main {
-  max-width:850px;
-  margin:auto;
-}
+main { max-width:850px; margin:auto; }
 header {
   padding:15px 0;
   border-bottom:1px solid var(--line);
   margin-bottom:25px;
 }
-.logo {
-  color:var(--blue);
-  font-size:25px;
-  font-weight:bold;
-}
+.logo { color:var(--blue); font-size:25px; font-weight:bold; }
 .card {
   background:var(--panel);
   border:1px solid var(--line);
@@ -49,6 +42,7 @@ header {
 }
 h1 { font-size:27px; }
 h2 { font-size:20px; }
+h3 { font-size:17px; }
 p { color:var(--muted); }
 input {
   width:100%;
@@ -70,10 +64,7 @@ button {
   cursor:pointer;
   margin:4px;
 }
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
+button:disabled { opacity:.5; cursor:not-allowed; }
 .reject { background:#542d3b; color:white; }
 .approve { background:#65d6a0; color:#071321; }
 .secondary { background:#29415f; color:white; }
@@ -91,6 +82,11 @@ button:disabled {
 .hidden { display:none; }
 .small { font-size:13px; }
 .actions { margin-top:15px; }
+.section-title {
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
+  margin-top:30px;
+}
 </style>
 </head>
 <body>
@@ -98,7 +94,7 @@ button:disabled {
 <main>
 <header>
   <div class="logo">CIP. / ADMIN</div>
-  <p>Community Intelligence Platform · Moderation</p>
+  <p>Community Intelligence Platform · Moderation 0.6</p>
 </header>
 
 <section id="loginPanel" class="card">
@@ -122,22 +118,21 @@ button:disabled {
   <div class="card">
     <h1>Bảng điều khiển</h1>
     <p id="adminEmail"></p>
-    <button id="refreshButton" class="secondary">
-      Tải lại danh sách
-    </button>
-    <button id="logoutButton" class="secondary">
-      Đăng xuất
-    </button>
-    <p id="statusMessage" class="message"
-      aria-live="polite"></p>
+    <button id="refreshButton" class="secondary">Tải lại danh sách</button>
+    <button id="logoutButton" class="secondary">Đăng xuất</button>
+    <p id="statusMessage" class="message" aria-live="polite"></p>
   </div>
 
-  <h2>Đóng góp đang chờ duyệt</h2>
+  <h2 class="section-title">Đóng góp đang chờ duyệt</h2>
   <div id="contributionList">
     <p>Đang tải...</p>
   </div>
-</section>
 
+  <h2 class="section-title">Ý nghĩa cộng đồng đang chờ duyệt</h2>
+  <div id="meaningList">
+    <p>Đang tải...</p>
+  </div>
+</section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -160,6 +155,7 @@ let isAdmin = false;
 const loginPanel = document.getElementById("loginPanel");
 const adminPanel = document.getElementById("adminPanel");
 const list = document.getElementById("contributionList");
+const meaningList = document.getElementById("meaningList");
 
 function message(id, text, type = "") {
   const el = document.getElementById(id);
@@ -179,6 +175,7 @@ function showAdmin(user) {
       "Tài khoản QTV: " + (user.email || "");
 
     loadContributions();
+    loadMeanings();
   } else {
     loginPanel.classList.remove("hidden");
     adminPanel.classList.add("hidden");
@@ -192,11 +189,8 @@ function showAdmin(user) {
 }
 
 async function login() {
-  const email =
-    document.getElementById("email").value.trim();
-
-  const password =
-    document.getElementById("password").value;
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
   if (!email || !password) {
     message("loginMessage", "Vui lòng nhập email và mật khẩu.", "error");
@@ -207,16 +201,14 @@ async function login() {
   button.disabled = true;
 
   try {
-    const { data, error } =
-      await db.auth.signInWithPassword({
-        email,
-        password
-      });
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
 
     if (error) throw error;
 
     if (data.user) showAdmin(data.user);
-
   } catch (error) {
     message("loginMessage", error.message, "error");
   } finally {
@@ -238,6 +230,7 @@ async function logout() {
   adminPanel.classList.add("hidden");
   loginPanel.classList.remove("hidden");
   list.replaceChildren();
+  meaningList.replaceChildren();
 
   message("loginMessage", "Đã đăng xuất.");
 }
@@ -253,10 +246,10 @@ async function loadContributions() {
 
   try {
     const { data, error } = await db
-  .from("contributions")
-  .select("id, content_type, title, content, meaning, context, category")
-  .eq("status", "pending")
-  .order("created_at", { ascending: false });
+      .from("contributions")
+      .select("id, content_type, title, content, meaning, context, category")
+      .eq("status", "pending")
+      .order("created_at", { ascending: false });
 
     if (error) throw error;
 
@@ -266,7 +259,6 @@ async function loadContributions() {
       const empty = document.createElement("p");
       empty.textContent = "Hiện chưa có đóng góp chờ duyệt.";
       list.appendChild(empty);
-      message("statusMessage", "Đã tải danh sách thành công.", "success");
       return;
     }
 
@@ -288,16 +280,13 @@ async function loadContributions() {
       content.textContent = "Nội dung: " + (item.content || "");
 
       const meaning = document.createElement("p");
-      meaning.textContent =
-        "Ý nghĩa: " + (item.meaning || "Chưa cung cấp");
+      meaning.textContent = "Ý nghĩa: " + (item.meaning || "Chưa cung cấp");
 
       const context = document.createElement("p");
-      context.textContent =
-        "Ngữ cảnh: " + (item.context || "Chưa cung cấp");
+      context.textContent = "Ngữ cảnh: " + (item.context || "Chưa cung cấp");
 
       const category = document.createElement("p");
-      category.textContent =
-        "Danh mục: " + (item.category || "Khác");
+      category.textContent = "Danh mục: " + (item.category || "Khác");
 
       const id = document.createElement("p");
       id.className = "small";
@@ -323,36 +312,20 @@ async function loadContributions() {
       );
 
       actions.append(approve, reject);
-
-      card.append(
-        title, tag, content, meaning,
-        context, category, id, actions
-      );
-
+      card.append(title, tag, content, meaning, context, category, id, actions);
       list.appendChild(card);
     });
 
-    message(
-      "statusMessage",
-      "Có " + data.length + " đóng góp đang chờ duyệt.",
-      "success"
-    );
-
   } catch (error) {
     list.replaceChildren();
-    message(
-      "statusMessage",
-      "Không tải được dữ liệu: " + error.message,
-      "error"
-    );
+    message("statusMessage", "Lỗi tải đóng góp: " + error.message, "error");
   }
 }
 
 async function reviewContribution(id, decision, approve, reject) {
   if (!isAdmin) return;
 
-  const label =
-    decision === "approved" ? "duyệt" : "từ chối";
+  const label = decision === "approved" ? "duyệt" : "từ chối";
 
   if (!confirm("Bạn chắc chắn muốn " + label + " đóng góp #" + id + "?")) {
     return;
@@ -362,17 +335,12 @@ async function reviewContribution(id, decision, approve, reject) {
   reject.disabled = true;
 
   try {
-    const { data, error } = await db.rpc(
-  "review_contribution",
-  {
-    p_id: id,
-    p_decision: decision
-  }
-);
+    const { error } = await db.rpc("review_contribution", {
+      p_id: id,
+      p_decision: decision
+    });
 
     if (error) throw error;
-
-    
 
     message(
       "statusMessage",
@@ -383,12 +351,138 @@ async function reviewContribution(id, decision, approve, reject) {
     await loadContributions();
 
   } catch (error) {
-    message(
-      "statusMessage",
-      "Lỗi: " + error.message,
-      "error"
+    message("statusMessage", "Lỗi: " + error.message, "error");
+    approve.disabled = false;
+    reject.disabled = false;
+  }
+}
+
+async function loadMeanings() {
+  if (!isAdmin) return;
+
+  meaningList.replaceChildren();
+
+  const loading = document.createElement("p");
+  loading.textContent = "Đang tải ý nghĩa cộng đồng...";
+  meaningList.appendChild(loading);
+
+  try {
+    const { data, error } = await db
+      .from("community_meanings")
+      .select("id, dictionary_entry_id, meaning, context, example, created_at")
+      .eq("status", "pending")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    meaningList.replaceChildren();
+
+    if (!data.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "Hiện chưa có ý nghĩa cộng đồng chờ duyệt.";
+      meaningList.appendChild(empty);
+      return;
+    }
+
+    const entryIds = [...new Set(data.map(item => item.dictionary_entry_id))];
+
+    const { data: entries, error: entryError } = await db
+      .from("dictionary_entries")
+      .select("id, term")
+      .in("id", entryIds);
+
+    if (entryError) throw entryError;
+
+    const termMap = new Map(
+      (entries || []).map(entry => [String(entry.id), entry.term])
     );
 
+    data.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent =
+        "Từ vựng: " +
+        (termMap.get(String(item.dictionary_entry_id)) || "Không tìm thấy");
+
+      const meaning = document.createElement("p");
+      meaning.textContent = "Ý nghĩa đề xuất: " + item.meaning;
+
+      const context = document.createElement("p");
+      context.textContent = "Ngữ cảnh: " + (item.context || "Không cung cấp");
+
+      const example = document.createElement("p");
+      example.textContent = "Ví dụ: " + (item.example || "Không cung cấp");
+
+      const id = document.createElement("p");
+      id.className = "small";
+      id.textContent = "Mã đề xuất: " + item.id;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const approve = document.createElement("button");
+      approve.className = "approve";
+      approve.textContent = "Duyệt ý nghĩa";
+
+      const reject = document.createElement("button");
+      reject.className = "reject";
+      reject.textContent = "Từ chối";
+
+      approve.addEventListener("click", () =>
+        reviewMeaning(item.id, "approved", approve, reject)
+      );
+
+      reject.addEventListener("click", () =>
+        reviewMeaning(item.id, "rejected", approve, reject)
+      );
+
+      actions.append(approve, reject);
+      card.append(title, meaning, context, example, id, actions);
+      meaningList.appendChild(card);
+    });
+
+  } catch (error) {
+    meaningList.replaceChildren();
+    message(
+      "statusMessage",
+      "Lỗi tải ý nghĩa cộng đồng: " + error.message,
+      "error"
+    );
+  }
+}
+
+async function reviewMeaning(id, decision, approve, reject) {
+  if (!isAdmin) return;
+
+  const label = decision === "approved" ? "duyệt" : "từ chối";
+
+  if (!confirm("Bạn chắc chắn muốn " + label + " ý nghĩa #" + id + "?")) {
+    return;
+  }
+
+  approve.disabled = true;
+  reject.disabled = true;
+
+  try {
+    const { error } = await db.rpc("review_community_meaning", {
+      p_id: id,
+      p_decision: decision
+    });
+
+    if (error) throw error;
+
+    message(
+      "statusMessage",
+      "Đã " + label + " ý nghĩa cộng đồng #" + id + ".",
+      "success"
+    );
+
+    await loadMeanings();
+
+  } catch (error) {
+    message("statusMessage", "Lỗi: " + error.message, "error");
     approve.disabled = false;
     reject.disabled = false;
   }
@@ -401,7 +495,10 @@ document.getElementById("logoutButton")
   .addEventListener("click", logout);
 
 document.getElementById("refreshButton")
-  .addEventListener("click", loadContributions);
+  .addEventListener("click", () => {
+    loadContributions();
+    loadMeanings();
+  });
 
 db.auth.onAuthStateChange((_event, session) => {
   if (session?.user) {
@@ -432,3 +529,4 @@ initialize();
 
 </body>
 </html>
+
