@@ -7,217 +7,74 @@
 <title>CIP - Community Intelligence Platform</title>
 <style>
 :root {
-  --bg:#08111f;
-  --panel:#111f33;
-  --panel2:#0c192b;
-  --line:#243750;
-  --text:#edf4ff;
-  --muted:#9aacc4;
-  --blue:#65a8ff;
-  --green:#65d6a0;
-  --red:#ff8585;
+  --bg:#08111f;--panel:#111f33;--panel2:#0c192b;
+  --line:#243750;--text:#edf4ff;--muted:#9aacc4;
+  --blue:#65a8ff;--green:#65d6a0;--red:#ff8585;
 }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
-header {
-  position:sticky;
-  top:0;
-  z-index:20;
-  padding:13px 5%;
-  border-bottom:1px solid var(--line);
-  background:rgba(8,17,31,.97);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:14px;
-  flex-wrap:wrap;
-}
-.logo {
-  font-size:24px;
-  font-weight:800;
-  color:var(--blue);
-  letter-spacing:.5px;
-}
-nav {
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:7px;
-  flex-wrap:wrap;
-}
-nav a {
-  color:var(--muted);
-  text-decoration:none;
-  padding:8px 11px;
-  border-radius:9px;
-  font-size:14px;
-}
-nav a:hover, nav a.active {
-  color:var(--text);
-  background:#1b3657;
-}
-main {
-  max-width:1080px;
-  margin:auto;
-  padding:30px 20px 50px;
-  min-height:72vh;
-}
-.page { display:none; }
-.page.active { display:block; animation:pageIn .18s ease-out; }
-@keyframes pageIn {
-  from { opacity:.65; transform:translateY(4px); }
-  to { opacity:1; transform:translateY(0); }
-}
-.page-heading {
-  margin:0 0 8px;
-  font-size:clamp(25px,4vw,34px);
-}
-.page-description { margin:0 0 22px; max-width:760px; }
-.hero {
-  padding:38px 28px;
-  border:1px solid var(--line);
-  border-radius:20px;
-  background:linear-gradient(130deg,#142c4b,#101b30);
-}
-h1 {
-  font-size:clamp(29px,5vw,45px);
-  line-height:1.2;
-  margin:10px 0 14px;
-}
-h2 { margin:0 0 10px; }
-h3 { margin:0 0 8px; }
-p { color:var(--muted); }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:14px;
-  margin-top:20px;
-}
-.card {
-  padding:19px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  margin:12px 0;
-  overflow-wrap:anywhere;
-}
-.card h3 { margin-top:0; }
-input,select,textarea {
-  width:100%;
-  padding:13px;
-  margin:7px 0 13px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#0b1728;
-  color:var(--text);
-  font-size:15px;
-}
-textarea { min-height:100px; resize:vertical; }
-button {
-  padding:11px 16px;
-  border:0;
-  border-radius:9px;
-  background:var(--blue);
-  color:#071321;
-  font-weight:bold;
-  cursor:pointer;
-  margin:4px 5px 4px 0;
-}
-button.secondary { background:#29415f; color:var(--text); }
-button:disabled { opacity:.5; cursor:not-allowed; }
-.entry { margin-top:12px; }
-.tag {
-  display:inline-block;
-  padding:3px 9px;
-  border-radius:20px;
-  background:#1b3657;
-  color:#9cc8ff;
-  font-size:12px;
-}
-#connection,.message { font-size:13px; color:var(--muted); }
-.message.success { color:var(--green); }
-.message.error { color:var(--red); }
-.hidden { display:none !important; }
-label {
-  display:block;
-  font-size:14px;
-  color:var(--text);
-  margin-top:8px;
-}
-.page-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-.page-actions button { margin:0; }
-.opinion-item {
-  padding:14px;
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:11px;
-  margin:10px 0;
-}
-.opinion-form {
-  padding:18px;
-  margin-top:18px;
-  border:1px dashed #45617f;
-  border-radius:13px;
-  background:#0b1728;
-}
-.like-row {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:14px;
-}
-.like-button { background:#243c5a; color:var(--text); }
-.like-button.liked { background:#5a3040; color:#ffd5df; }
-.status-note {
-  padding:12px 14px;
-  border-left:3px solid var(--blue);
-  background:#0d1b2e;
-  border-radius:7px;
-  color:var(--muted);
-  margin:16px 0;
-}
-
-/* CIP SAFETY DETECTION 0.8 */
-.safety-panel {
-  display:none;
-  padding:14px;
-  margin:10px 0 14px;
-  border:1px solid #8b6330;
-  border-radius:11px;
-  background:#2a2116;
-  color:#ffe0a3;
-  font-size:14px;
-}
-.safety-panel.show { display:block; }
-.safety-panel.safe {
-  border-color:#347c60;
-  background:#10291f;
-  color:#a8edc9;
-}
-.safety-panel strong { display:block; margin-bottom:5px; }
-.safety-panel p { color:inherit; margin:7px 0; }
-
-footer {
-  text-align:center;
-  padding:25px;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:13px;
-}
-@media(max-width:700px) {
-  header { padding:12px 14px; }
-  nav { justify-content:flex-start; width:100%; gap:4px; }
-  nav a { padding:7px 9px; font-size:13px; }
-  main { padding:22px 14px 40px; }
-  .hero { padding:27px 19px; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:20;padding:13px 5%;border-bottom:1px solid var(--line);background:rgba(8,17,31,.97);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;color:var(--blue);letter-spacing:.5px}
+nav{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:8px 11px;border-radius:9px;font-size:14px}
+nav a:hover,nav a.active{color:var(--text);background:#1b3657}
+main{max-width:1080px;margin:auto;padding:30px 20px 50px;min-height:72vh}
+.page{display:none}
+.page.active{display:block;animation:pageIn .18s ease-out}
+@keyframes pageIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page-heading{margin:0 0 8px;font-size:clamp(25px,4vw,34px)}
+.page-description{margin:0 0 22px;max-width:760px}
+.hero{padding:38px 28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,#142c4b,#101b30)}
+h1{font-size:clamp(29px,5vw,45px);line-height:1.2;margin:10px 0 14px}
+h2{margin:0 0 10px}
+h3{margin:0 0 8px}
+p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.card{padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:12px 0;overflow-wrap:anywhere}
+.card h3{margin-top:0}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid var(--line);border-radius:9px;background:#0b1728;color:var(--text);font-size:15px}
+textarea{min-height:100px;resize:vertical}
+button{padding:11px 16px;border:0;border-radius:9px;background:var(--blue);color:#071321;font-weight:bold;cursor:pointer;margin:4px 5px 4px 0}
+button.secondary{background:#29415f;color:var(--text)}
+button:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-size:14px;color:var(--text);margin-top:8px}
+.page-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.page-actions button{margin:0}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;background:#1b3657;color:#9cc8ff;font-size:12px}
+#connection,.message{font-size:13px;color:var(--muted)}
+.message.success{color:var(--green)}
+.message.error{color:var(--red)}
+.hidden{display:none!important}
+.opinion-item{padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;margin:10px 0}
+.opinion-form{padding:18px;margin-top:18px;border:1px dashed #45617f;border-radius:13px;background:#0b1728}
+.like-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.like-button{background:#243c5a;color:var(--text)}
+.like-button.liked{background:#5a3040;color:#ffd5df}
+.status-note{padding:12px 14px;border-left:3px solid var(--blue);background:#0d1b2e;border-radius:7px;color:var(--muted);margin:16px 0}
+.hero-search{margin:24px 0 10px;padding:18px;background:#0b1728;border:1px solid #365477;border-radius:15px}
+.hero-search h2{font-size:20px}
+.hero-search form{display:flex;gap:8px;flex-wrap:wrap}
+.hero-search input{flex:1;min-width:180px;margin:5px 0}
+.hero-search button{margin:5px 0}
+.suggestion-row{display:flex;flex-wrap:wrap;gap:8px}
+.suggestion-row button{background:#1b3657;color:#c9e1ff;border:1px solid #365477;font-size:13px}
+.empty-state{padding:20px;margin:14px 0;border:1px dashed #45617f;border-radius:13px;background:#0c192b}
+.empty-state p{margin-top:0}
+.entry h3{font-size:21px;color:#9cc8ff}
+.search-hint{font-size:12px;color:var(--muted);margin-top:-5px}
+.safety-panel{display:none;padding:14px;margin:10px 0 14px;border:1px solid #8b6330;border-radius:11px;background:#2a2116;color:#ffe0a3;font-size:14px}
+.safety-panel.show{display:block}
+.safety-panel.safe{border-color:#347c60;background:#10291f;color:#a8edc9}
+.safety-panel strong{display:block;margin-bottom:5px}
+.safety-panel p{color:inherit;margin:7px 0}
+footer{text-align:center;padding:25px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:700px){
+ header{padding:12px 14px}
+ nav{justify-content:flex-start;width:100%;gap:4px}
+ nav a{padding:7px 9px;font-size:13px}
+ main{padding:22px 14px 40px}
+ .hero{padding:27px 19px}
 }
 </style>
 </head>
@@ -236,13 +93,26 @@ footer {
 
 <main>
 
-<!-- INTRODUCTION -->
 <section class="page active" id="page-home" data-page-view="home">
   <div class="hero">
     <span class="tag">COMMUNITY INTELLIGENCE PLATFORM</span>
     <h1>Hiểu ngôn ngữ.<br>Kết nối cộng đồng.</h1>
     <p>Nền tảng tri thức cộng đồng giúp khám phá tiếng lóng, teencode, cách diễn đạt và ngữ cảnh giao tiếp.</p>
-    <p id="connection">Đang kiểm tra kết nối database...</p>
+
+    <div class="hero-search">
+      <h2>Khám phá ngôn ngữ cộng đồng</h2>
+      <form id="heroSearchForm">
+        <input id="heroSearch" type="search" placeholder="Tìm từ cần tra, ví dụ: lowkey, ovtk..." autocomplete="off">
+        <button type="submit">Tra cứu ngay</button>
+      </form>
+      <p class="search-hint">Tìm kiếm không dấu và một số cách viết tắt phổ biến.</p>
+      <p>Gợi ý từ điển:</p>
+      <div id="heroSuggestions" class="suggestion-row">
+        <span class="message">Đang tải gợi ý...</span>
+      </div>
+    </div>
+
+    <p id="connection">Đang kết nối dữ liệu...</p>
     <div class="page-actions">
       <button type="button" data-go="dictionary">Tra cứu từ</button>
       <button type="button" class="secondary" data-go="opinions">Xem ý kiến cộng đồng</button>
@@ -280,11 +150,11 @@ footer {
   </div>
 </section>
 
-<!-- DICTIONARY -->
 <section class="page" id="page-dictionary" data-page-view="dictionary">
   <h1 class="page-heading">Tra cứu từ</h1>
-  <p class="page-description">Tìm từ lóng và teencode. Mỗi mục từ chỉ hiển thị nghĩa gốc; ý kiến bổ sung được chuyển sang trang riêng.</p>
+  <p class="page-description">Tìm từ lóng và teencode. Mỗi mục từ hiển thị nghĩa gốc đã được duyệt.</p>
   <input id="search" placeholder="Nhập từ cần tìm..." autocomplete="off">
+  <p class="search-hint">Có thể tìm không dấu, ví dụ: xin chao = xin chào.</p>
   <label for="category">Lọc theo danh mục</label>
   <select id="category">
     <option value="">Tất cả danh mục</option>
@@ -296,11 +166,9 @@ footer {
   <div id="entries"><p>Đang tải dữ liệu...</p></div>
 </section>
 
-<!-- COMMUNITY OPINIONS -->
 <section class="page" id="page-opinions" data-page-view="opinions">
   <h1 class="page-heading">Ý kiến cộng đồng</h1>
   <p class="page-description">Xem và đề xuất cách hiểu khác cho các mục từ. Ý kiến mới chỉ công khai sau khi QTV duyệt.</p>
-
   <div class="card">
     <label for="opinionTermSelect">Chọn từ muốn xem ý kiến</label>
     <select id="opinionTermSelect">
@@ -308,12 +176,10 @@ footer {
     </select>
     <div id="opinionEntryInfo" class="status-note">Chọn một từ để xem ý kiến cộng đồng.</div>
   </div>
-
   <div class="card">
     <h2>Ý kiến đã được duyệt</h2>
     <div id="approvedMeanings"><p>Chọn một từ để xem ý kiến.</p></div>
   </div>
-
   <div class="card">
     <h2>Gửi ý kiến mới</h2>
     <p>Đề xuất cách giải thích khác, ngữ cảnh hoặc ví dụ. Nội dung sẽ được QTV kiểm duyệt trước khi công khai.</p>
@@ -330,7 +196,6 @@ footer {
   </div>
 </section>
 
-<!-- COMMUNITY -->
 <section class="page" id="page-community" data-page-view="community">
   <h1 class="page-heading">Cộng đồng</h1>
   <p class="page-description">Đọc các đóng góp đã được duyệt hoặc gửi nội dung mới để QTV kiểm duyệt.</p>
@@ -365,7 +230,6 @@ footer {
       <label for="contributionContext">Ngữ cảnh sử dụng</label>
       <input id="contributionContext" maxlength="500" placeholder="Ví dụ: trò chuyện trực tuyến">
 
-      <!-- SAFETY DETECTION PANEL -->
       <div id="safetyPanel" class="safety-panel" role="status" aria-live="polite">
         <strong id="safetyTitle">CIP Safety Detection</strong>
         <div id="safetyDetails"></div>
@@ -389,7 +253,6 @@ footer {
   </div>
 </section>
 
-<!-- ACCOUNT -->
 <section class="page" id="page-account" data-page-view="account">
   <h1 class="page-heading">Tài khoản</h1>
   <p class="page-description">Đăng nhập hoặc tạo tài khoản để sử dụng chức năng thích bài viết. Bạn vẫn có thể gửi đóng góp ẩn danh.</p>
@@ -401,6 +264,9 @@ footer {
     <button id="signupBtn" type="button">Đăng ký</button>
     <button id="loginBtn" class="secondary" type="button">Đăng nhập</button>
     <p id="authMessage" class="message" aria-live="polite"></p>
+    <div class="status-note">
+      Thành viên đăng nhập có thể thích bài viết và sử dụng các chức năng dành cho tài khoản.
+    </div>
   </div>
   <div class="card hidden" id="userPanel">
     <p>Đã đăng nhập với tài khoản:</p>
@@ -411,7 +277,7 @@ footer {
 
 </main>
 
-<footer>CIP – Community Intelligence Platform · Prototype 0.8</footer>
+<footer>CIP – Community Intelligence Platform · Prototype 0.9</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -428,9 +294,7 @@ let dictionary = [];
 let communityMeanings = [];
 let currentUser = null;
 
-// -----------------------------
-// COMMON FUNCTIONS
-// -----------------------------
+// COMMON
 function normalize(value) {
   return String(value || "")
     .normalize("NFD")
@@ -441,6 +305,36 @@ function normalize(value) {
     .trim();
 }
 
+const searchAliases = {
+  "ko":"khong",
+  "khum":"khong",
+  "hok":"khong",
+  "k":"khong",
+  "dc":"duoc",
+  "đc":"duoc",
+  "j":"gi",
+  "mik":"minh",
+  "mk":"minh",
+  "bn":"ban",
+  "ntn":"nhu the nao",
+  "vs":"voi",
+  "nx":"nua",
+  "cx":"cung",
+  "lm":"lam",
+  "r":"roi"
+};
+
+function getSearchVariants(value) {
+  const base = normalize(value);
+  if (!base) return [];
+
+  const expanded = base.split(/\s+/).map(word =>
+    searchAliases[word] || word
+  ).join(" ");
+
+  return [...new Set([base, expanded])];
+}
+
 function showMessage(elementId, message, type = "") {
   const element = document.getElementById(elementId);
   if (!element) return;
@@ -448,9 +342,7 @@ function showMessage(elementId, message, type = "") {
   element.className = "message " + type;
 }
 
-// -----------------------------
-// PAGE NAVIGATION
-// -----------------------------
+// NAVIGATION
 function openPage(pageName, options = {}) {
   const validPages = ["home", "dictionary", "opinions", "community", "account"];
   const page = validPages.includes(pageName) ? pageName : "home";
@@ -470,13 +362,13 @@ function openPage(pageName, options = {}) {
     history.replaceState(null, "", "#" + page);
   }
 
-  window.scrollTo({ top:0, behavior:"smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 
   if (page === "opinions") renderOpinionPage();
   if (page === "community") loadApprovedContributions();
 }
 
-document.querySelectorAll("[data-page]").forEach(link => {
+document.querySelectorAll("nav [data-page]").forEach(link => {
   link.addEventListener("click", event => {
     event.preventDefault();
     openPage(link.dataset.page);
@@ -488,23 +380,64 @@ document.querySelectorAll("[data-go]").forEach(button => {
 });
 
 window.addEventListener("hashchange", () => {
-  openPage(location.hash.replace("#", ""), { updateHash:false });
+  openPage(location.hash.replace("#",""),{updateHash:false});
 });
 
-// -----------------------------
+// HERO SEARCH
+function renderHeroSuggestions() {
+  const container = document.getElementById("heroSuggestions");
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!dictionary.length) {
+    const note = document.createElement("span");
+    note.className = "message";
+    note.textContent = "Chưa có từ gợi ý.";
+    container.appendChild(note);
+    return;
+  }
+
+  dictionary.slice(0,4).forEach(item => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = item.term;
+
+    button.addEventListener("click", () => {
+      document.getElementById("heroSearch").value = item.term;
+      document.getElementById("search").value = item.term;
+      openPage("dictionary");
+      renderDictionary();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+document.getElementById("heroSearchForm").addEventListener("submit",event => {
+  event.preventDefault();
+  const query = document.getElementById("heroSearch").value.trim();
+  document.getElementById("search").value = query;
+  openPage("dictionary");
+  renderDictionary();
+});
+
+document.getElementById("heroSearch").addEventListener("input",event => {
+  document.getElementById("search").value = event.target.value;
+});
+
 // DICTIONARY
-// -----------------------------
 async function loadDictionary() {
   const status = document.getElementById("connection");
   const container = document.getElementById("entries");
 
   try {
-    const endpoint = SUPABASE_URL.replace(/\/+$/, "") +
+    const endpoint = SUPABASE_URL.replace(/\/+$/,"") +
       "/rest/v1/dictionary_entries" +
       "?select=id,term,meaning,context,category,example" +
       "&status=eq.approved&order=term.asc";
 
-    const response = await fetch(endpoint, {
+    const response = await fetch(endpoint,{
       headers:{
         apikey:SUPABASE_KEY,
         Authorization:"Bearer " + SUPABASE_KEY
@@ -518,24 +451,25 @@ async function loadDictionary() {
     await loadApprovedMeanings();
     populateOpinionSelect();
     renderDictionary();
+    renderHeroSuggestions();
 
-    status.textContent = "Đã kết nối Supabase.";
-  } catch (error) {
-    status.textContent = "Không thể kết nối database.";
-    container.textContent = "Lỗi tải dữ liệu: " + error.message;
+    status.textContent = "Dữ liệu từ điển đã được tải.";
+  } catch(error) {
+    status.textContent = "Không thể kết nối dữ liệu.";
+    container.textContent = "Không tải được từ điển. Vui lòng thử tải lại trang.";
+    console.error(error);
   }
 }
-
 async function loadApprovedMeanings() {
-  const { data, error } = await supabaseClient
+  const {data,error} = await supabaseClient
     .from("community_meanings")
     .select("id,dictionary_entry_id,meaning,context,example,created_at")
-    .eq("status", "approved")
-    .order("created_at", { ascending:false });
+    .eq("status","approved")
+    .order("created_at",{ascending:false});
 
   if (error) {
     communityMeanings = [];
-    console.error("Không tải được ý kiến:", error.message);
+    console.error("Không tải được ý kiến:",error.message);
     return;
   }
 
@@ -567,7 +501,8 @@ function populateOpinionSelect() {
 }
 
 function renderDictionary() {
-  const query = normalize(document.getElementById("search").value);
+  const rawQuery = document.getElementById("search").value;
+  const variants = getSearchVariants(rawQuery);
   const category = document.getElementById("category").value;
   const container = document.getElementById("entries");
 
@@ -577,18 +512,48 @@ function renderDictionary() {
       (item.context || "") + " " + (item.example || "")
     );
 
-    return searchable.includes(query) &&
-      (!category || item.category === category);
+    const matched = !variants.length ||
+      variants.some(query => searchable.includes(query));
+
+    return matched && (!category || item.category === category);
   });
 
   container.replaceChildren();
 
   if (!results.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "Chưa tìm thấy mục từ phù hợp.";
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+
+    const title = document.createElement("h3");
+    title.textContent = "Chưa tìm thấy mục từ này";
+
+    const description = document.createElement("p");
+    description.textContent = "Từ này có thể chưa có trong từ điển CIP.";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "＋ Gửi đóng góp từ mới";
+
+    button.addEventListener("click",() => {
+      const query = rawQuery.trim();
+      openPage("community");
+      document.getElementById("contentType").value = "slang";
+      document.getElementById("contributionTitle").value = query;
+      scanSafetyContent();
+      document.getElementById("contributionContent").focus();
+    });
+
+    empty.append(title,description,button);
     container.appendChild(empty);
     return;
   }
+
+  const categories = {
+    chat:"Nhắn tin",
+    internet:"Internet",
+    slang:"Tiếng lóng",
+    other:"Khác"
+  };
 
   results.forEach(item => {
     const card = document.createElement("article");
@@ -597,11 +562,15 @@ function renderDictionary() {
     const title = document.createElement("h3");
     title.textContent = item.term;
 
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = categories[item.category] || "Khác";
+
     const meaning = document.createElement("p");
     meaning.textContent = "Ý nghĩa gốc: " +
       (item.meaning || "Chưa có giải thích.");
 
-    card.append(title, meaning);
+    card.append(title,tag,meaning);
 
     if (item.context) {
       const context = document.createElement("p");
@@ -615,20 +584,15 @@ function renderDictionary() {
       card.appendChild(example);
     }
 
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = item.category || "other";
-    card.appendChild(tag);
-
     const action = document.createElement("div");
     action.className = "page-actions";
 
     const opinionButton = document.createElement("button");
     opinionButton.type = "button";
     opinionButton.className = "secondary";
-    opinionButton.textContent = "Xem ý kiến cộng đồng cho từ này";
+    opinionButton.textContent = "Xem ý kiến cộng đồng";
 
-    opinionButton.addEventListener("click", () => {
+    opinionButton.addEventListener("click",() => {
       document.getElementById("opinionTermSelect").value = String(item.id);
       openPage("opinions");
       renderOpinionPage();
@@ -640,13 +604,11 @@ function renderDictionary() {
   });
 }
 
-document.getElementById("search").addEventListener("input", renderDictionary);
-document.getElementById("category").addEventListener("change", renderDictionary);
-document.getElementById("opinionTermSelect").addEventListener("change", renderOpinionPage);
+document.getElementById("search").addEventListener("input",renderDictionary);
+document.getElementById("category").addEventListener("change",renderDictionary);
+document.getElementById("opinionTermSelect").addEventListener("change",renderOpinionPage);
 
-// -----------------------------
-// COMMUNITY OPINIONS
-// -----------------------------
+// OPINIONS
 function renderOpinionPage() {
   const select = document.getElementById("opinionTermSelect");
   const info = document.getElementById("opinionEntryInfo");
@@ -680,7 +642,7 @@ function renderOpinionPage() {
   original.textContent = "Ý nghĩa gốc: " +
     (item.meaning || "Chưa có giải thích.");
 
-  info.append(termTitle, original);
+  info.append(termTitle,original);
 
   const related = communityMeanings.filter(
     suggestion => String(suggestion.dictionary_entry_id) === String(item.id)
@@ -724,12 +686,12 @@ async function submitCommunityMeaning(entryId) {
   const button = document.getElementById("submitOpinion");
 
   if (!entryId) {
-    showMessage("opinionMessage", "Hãy chọn một từ trước khi gửi ý kiến.", "error");
+    showMessage("opinionMessage","Hãy chọn một từ trước khi gửi ý kiến.","error");
     return;
   }
 
   if (!meaning) {
-    showMessage("opinionMessage", "Vui lòng nhập ý nghĩa đề xuất.", "error");
+    showMessage("opinionMessage","Vui lòng nhập ý nghĩa đề xuất.","error");
     return;
   }
 
@@ -737,7 +699,7 @@ async function submitCommunityMeaning(entryId) {
   button.textContent = "Đang gửi...";
 
   try {
-    const { error } = await supabaseClient
+    const {error} = await supabaseClient
       .from("community_meanings")
       .insert({
         dictionary_entry_id:Number(entryId),
@@ -752,57 +714,52 @@ async function submitCommunityMeaning(entryId) {
 
     showMessage(
       "opinionMessage",
-      "Đã gửi ý kiến. Nội dung đang chờ QTV duyệt và chưa hiển thị công khai.",
+      "Đã tiếp nhận ý kiến. Nội dung đang chờ QTV kiểm duyệt.",
       "success"
     );
-  } catch (error) {
-    showMessage("opinionMessage", "Không gửi được: " + error.message, "error");
+  } catch(error) {
+    showMessage("opinionMessage","Không gửi được: " + error.message,"error");
   } finally {
     button.disabled = false;
     button.textContent = "Gửi ý kiến đề xuất";
   }
 }
 
-document.getElementById("opinionForm").addEventListener("submit", event => {
+document.getElementById("opinionForm").addEventListener("submit",event => {
   event.preventDefault();
-  submitCommunityMeaning(
-    document.getElementById("opinionTermSelect").value
-  );
+  submitCommunityMeaning(document.getElementById("opinionTermSelect").value);
 });
 
-// -----------------------------
-// APPROVED COMMUNITY POSTS + LIKES
-// -----------------------------
+// APPROVED POSTS + LIKES
 async function loadApprovedContributions() {
   const container = document.getElementById("approvedContributions");
   container.textContent = "Đang tải đóng góp...";
 
   try {
-    const { data, error } = await supabaseClient
+    const {data,error} = await supabaseClient
       .from("contributions")
       .select("id,content_type,title,content,meaning,context,category,created_at")
-      .eq("status", "approved")
-      .order("created_at", { ascending:false });
+      .eq("status","approved")
+      .order("created_at",{ascending:false});
 
     if (error) throw error;
 
-    const { data:likeRows, error:likeError } =
+    const {data:likeRows,error:likeError} =
       await supabaseClient.rpc("get_contribution_like_counts");
 
     const likeDataAvailable = !likeError;
 
-    if (likeError) {
-      console.error("Không tải được lượt thích:", likeError.message);
-    }
+    if (likeError) console.error("Không tải được lượt thích:",likeError.message);
 
     const likeMap = new Map(
-      (likeRows || []).map(row => [String(row.contribution_id), row])
+      (likeRows || []).map(row => [String(row.contribution_id),row])
     );
 
     container.replaceChildren();
 
     if (!data || data.length === 0) {
-      const empty = document.createElement("p");
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
       empty.textContent = "Chưa có đóng góp nào được công khai.";
       container.appendChild(empty);
       return;
@@ -824,7 +781,7 @@ async function loadApprovedContributions() {
       const content = document.createElement("p");
       content.textContent = item.content || "";
 
-      card.append(title, tag, content);
+      card.append(title,tag,content);
 
       if (item.context) {
         const context = document.createElement("p");
@@ -832,8 +789,7 @@ async function loadApprovedContributions() {
         card.appendChild(context);
       }
 
-      if (item.content_type === "slang" &&
-          item.meaning && item.meaning !== item.content) {
+      if (item.content_type === "slang" && item.meaning && item.meaning !== item.content) {
         const meaning = document.createElement("p");
         meaning.textContent = "Ý nghĩa: " + item.meaning;
         card.appendChild(meaning);
@@ -860,15 +816,13 @@ async function loadApprovedContributions() {
       likeStatus.className = "message";
 
       function updateLikeButton() {
-        likeButton.className = "like-button" +
-          (likedByMe ? " liked" : "");
+        likeButton.className = "like-button" + (likedByMe ? " liked" : "");
 
         if (!likeDataAvailable) {
           likeButton.textContent = "❤️ Lượt thích chưa tải được";
           likeButton.disabled = true;
         } else if (!currentUser) {
-          likeButton.textContent =
-            "❤️ " + likeCount + " · Đăng nhập để thích";
+          likeButton.textContent = "❤️ " + likeCount + " · Đăng nhập để thích";
         } else {
           likeButton.textContent =
             "❤️ " + likeCount + (likedByMe ? " · Đã thích" : " · Thích");
@@ -877,13 +831,9 @@ async function loadApprovedContributions() {
 
       updateLikeButton();
 
-      likeButton.addEventListener("click", async () => {
+      likeButton.addEventListener("click",async () => {
         if (!currentUser) {
-          showMessage(
-            "authMessage",
-            "Bạn cần đăng nhập để thích bài đóng góp.",
-            "error"
-          );
+          showMessage("authMessage","Bạn cần đăng nhập để thích bài đóng góp.","error");
           openPage("account");
           return;
         }
@@ -892,19 +842,15 @@ async function loadApprovedContributions() {
         likeStatus.textContent = "Đang cập nhật...";
 
         try {
-          const { data:result, error:toggleError } =
-            await supabaseClient.rpc(
-              "toggle_contribution_like",
-              { p_contribution_id:item.id }
-            );
+          const {data:result,error:toggleError} =
+            await supabaseClient.rpc("toggle_contribution_like",{
+              p_contribution_id:item.id
+            });
 
           if (toggleError) throw toggleError;
 
           const updated = Array.isArray(result) ? result[0] : result;
-
-          if (!updated) {
-            throw new Error("Không nhận được kết quả cập nhật lượt thích.");
-          }
+          if (!updated) throw new Error("Không nhận được kết quả cập nhật lượt thích.");
 
           likeCount = Number(updated.like_count || 0);
           likedByMe = Boolean(updated.liked_by_me);
@@ -912,7 +858,7 @@ async function loadApprovedContributions() {
           updateLikeButton();
           likeStatus.textContent = "Đã cập nhật.";
           likeStatus.className = "message success";
-        } catch (error) {
+        } catch(error) {
           likeStatus.textContent = "Lỗi: " + error.message;
           likeStatus.className = "message error";
         } finally {
@@ -920,21 +866,20 @@ async function loadApprovedContributions() {
         }
       });
 
-      likeRow.append(likeButton, likeStatus);
+      likeRow.append(likeButton,likeStatus);
       card.appendChild(likeRow);
       container.appendChild(card);
     });
-  } catch (error) {
-    container.textContent = "Không tải được đóng góp: " + error.message;
+  } catch(error) {
+    container.textContent = "Không tải được đóng góp. Vui lòng thử lại.";
+    console.error(error);
   }
 }
 
 document.getElementById("refreshContributions")
-  .addEventListener("click", loadApprovedContributions);
+  .addEventListener("click",loadApprovedContributions);
 
-// -----------------------------
-// AUTHENTICATION
-// -----------------------------
+// AUTH
 function updateAuthUI() {
   const authPanel = document.getElementById("authPanel");
   const userPanel = document.getElementById("userPanel");
@@ -953,8 +898,7 @@ function updateAuthUI() {
     authPanel.classList.remove("hidden");
     userPanel.classList.add("hidden");
 
-    notice.textContent =
-      "Bạn có thể gửi đóng góp ẩn danh mà không cần đăng nhập.";
+    notice.textContent = "Bạn có thể gửi đóng góp ẩn danh mà không cần đăng nhập.";
     notice.className = "message";
   }
 }
@@ -964,11 +908,7 @@ async function signUp() {
   const password = document.getElementById("password").value;
 
   if (!email || password.length < 6) {
-    showMessage(
-      "authMessage",
-      "Nhập email hợp lệ và mật khẩu tối thiểu 6 ký tự.",
-      "error"
-    );
+    showMessage("authMessage","Nhập email hợp lệ và mật khẩu tối thiểu 6 ký tự.","error");
     return;
   }
 
@@ -976,23 +916,22 @@ async function signUp() {
   button.disabled = true;
 
   try {
-    const { data, error } = await supabaseClient.auth.signUp({
+    const {data,error} = await supabaseClient.auth.signUp({
       email,
       password,
-      options:{ emailRedirectTo:SITE_URL }
+      options:{emailRedirectTo:SITE_URL}
     });
 
     if (error) throw error;
 
     showMessage(
       "authMessage",
-      data.session
-        ? "Đăng ký thành công."
-        : "Đăng ký thành công. Hãy kiểm tra email để xác nhận tài khoản.",
+      data.session ? "Đăng ký thành công." :
+        "Đăng ký thành công. Hãy kiểm tra email để xác nhận tài khoản.",
       "success"
     );
-  } catch (error) {
-    showMessage("authMessage", error.message, "error");
+  } catch(error) {
+    showMessage("authMessage",error.message,"error");
   } finally {
     button.disabled = false;
   }
@@ -1003,7 +942,7 @@ async function signIn() {
   const password = document.getElementById("password").value;
 
   if (!email || !password) {
-    showMessage("authMessage", "Vui lòng nhập email và mật khẩu.", "error");
+    showMessage("authMessage","Vui lòng nhập email và mật khẩu.","error");
     return;
   }
 
@@ -1011,34 +950,26 @@ async function signIn() {
   button.disabled = true;
 
   try {
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
+    const {error} = await supabaseClient.auth.signInWithPassword({email,password});
     if (error) throw error;
-
-    showMessage("authMessage", "Đăng nhập thành công.", "success");
-  } catch (error) {
-    showMessage("authMessage", error.message, "error");
+    showMessage("authMessage","Đăng nhập thành công.","success");
+  } catch(error) {
+    showMessage("authMessage",error.message,"error");
   } finally {
     button.disabled = false;
   }
 }
 
 async function signOut() {
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    showMessage("authMessage", error.message, "error");
-  }
+  const {error} = await supabaseClient.auth.signOut();
+  if (error) showMessage("authMessage",error.message,"error");
 }
 
-document.getElementById("signupBtn").addEventListener("click", signUp);
-document.getElementById("loginBtn").addEventListener("click", signIn);
-document.getElementById("logoutBtn").addEventListener("click", signOut);
+document.getElementById("signupBtn").addEventListener("click",signUp);
+document.getElementById("loginBtn").addEventListener("click",signIn);
+document.getElementById("logoutBtn").addEventListener("click",signOut);
 
-supabaseClient.auth.onAuthStateChange((_event, session) => {
+supabaseClient.auth.onAuthStateChange((_event,session) => {
   currentUser = session?.user || null;
   updateAuthUI();
 
@@ -1047,65 +978,36 @@ supabaseClient.auth.onAuthStateChange((_event, session) => {
   }
 });
 
-// -----------------------------
-// CIP SAFETY DETECTION 0.8
-// -----------------------------
-
+// SAFETY DETECTION
 const safetyPatterns = [
   {
     category:"Body Shaming",
     terms:[
-      "body shaming",
-      "fat shaming",
-      "skinny shaming",
-      "day thi that bai",
-      "co huong",
-      "nam lun",
-      "mat mun",
-      "che bai ngoai hinh",
-      "che bai co the",
-      "mien thi ngoai hinh",
-      "lookism"
+      "body shaming","fat shaming","skinny shaming",
+      "day thi that bai","co huong","nam lun","mat mun",
+      "che bai ngoai hinh","che bai co the",
+      "mien thi ngoai hinh","lookism"
     ]
   },
   {
     category:"Cyberbullying",
     terms:[
-      "cyberbullying",
-      "doxxing",
-      "dogpiling",
-      "online harassment",
-      "quay roi truc tuyen",
-      "tan cong mang",
-      "victim blaming",
-      "gaslighting online",
-      "deepfake abuse",
-      "sextortion",
-      "nem da",
-      "boc phot",
-      "cong kich tren mang",
-      "de doa tren mang",
-      "lam phien tren mang",
-      "anh hung ban phim"
+      "cyberbullying","doxxing","dogpiling",
+      "online harassment","quay roi truc tuyen",
+      "tan cong mang","victim blaming",
+      "gaslighting online","deepfake abuse",
+      "sextortion","nem da","boc phot",
+      "cong kich tren mang","de doa tren mang",
+      "lam phien tren mang","anh hung ban phim"
     ]
   }
 ];
 
 const educationalContext = [
-  "la gi",
-  "la nhu the nao",
-  "dinh nghia",
-  "giai thich",
-  "phong tranh",
-  "nhan biet",
-  "bao cao",
-  "ngan chan",
-  "khong nen",
-  "khong duoc",
-  "tim hieu",
-  "nghien cuu",
-  "canh bao",
-  "bao ve nan nhan"
+  "la gi","la nhu the nao","dinh nghia","giai thich",
+  "phong tranh","nhan biet","bao cao","ngan chan",
+  "khong nen","khong duoc","tim hieu","nghien cuu",
+  "canh bao","bao ve nan nhan"
 ];
 
 function scanSafetyContent() {
@@ -1114,9 +1016,7 @@ function scanSafetyContent() {
   const meaning = document.getElementById("contributionMeaning").value;
   const context = document.getElementById("contributionContext").value;
 
-  const combined = normalize(
-    title + " " + content + " " + meaning + " " + context
-  );
+  const combined = normalize(title + " " + content + " " + meaning + " " + context);
 
   const panel = document.getElementById("safetyPanel");
   const heading = document.getElementById("safetyTitle");
@@ -1127,64 +1027,65 @@ function scanSafetyContent() {
   safetyPatterns.forEach(group => {
     const found = group.terms.filter(term => {
       const normalizedTerm = normalize(term);
-      const escaped = normalizedTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const pattern = new RegExp(
-        "(^|[^a-z0-9])" + escaped + "([^a-z0-9]|$)",
-        "i"
-      );
-
+      const escaped = normalizedTerm.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      const pattern = new RegExp("(^|[^a-z0-9])" + escaped + "([^a-z0-9]|$)","i");
       return pattern.test(combined);
     });
 
-    if (found.length) {
-      matches.push({
-        category:group.category,
-        count:found.length
-      });
-    }
+    if (found.length) matches.push({category:group.category,count:found.length});
   });
 
   const isEducational = educationalContext.some(phrase =>
     combined.includes(normalize(phrase))
   );
 
+  const privacyPatterns = [
+    {name:"địa chỉ email",regex:/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i},
+    {name:"số điện thoại có thể nhận dạng",regex:/(?:\+?84|0)\s?(?:\d[\s.-]?){8,10}/},
+    {name:"liên kết web",regex:/https?:\/\/[^\s]+/i}
+  ];
+
+  const privacyMatches = privacyPatterns.filter(item => item.regex.test(
+    title + " " + content + " " + meaning + " " + context
+  ));
+
   panel.classList.add("show");
   panel.classList.remove("safe");
   details.replaceChildren();
 
-  if (matches.length === 0) {
+  if (!matches.length && !privacyMatches.length) {
     panel.classList.add("safe");
-    heading.textContent =
-      "CIP Safety Detection: Chưa phát hiện dấu hiệu từ khóa";
-
+    heading.textContent = "CIP Safety Detection: Chưa phát hiện dấu hiệu từ khóa";
     details.textContent =
       "Đây không phải kết luận nội dung an toàn tuyệt đối. Hãy sử dụng ngôn ngữ có trách nhiệm.";
-
     return;
   }
 
-  heading.textContent =
-    "CIP Safety Detection: Phát hiện từ khóa cần xem xét";
+  if (matches.length) {
+    heading.textContent = "CIP Safety Detection: Phát hiện nội dung cần xem xét";
 
-  matches.forEach(group => {
-    const item = document.createElement("p");
-    item.textContent =
-      group.category + ": phát hiện " + group.count +
-      " từ/cụm từ thuộc nhóm cần xem xét.";
-    details.appendChild(item);
-  });
+    matches.forEach(group => {
+      const item = document.createElement("p");
+      item.textContent = group.category + ": phát hiện " +
+        group.count + " từ/cụm từ thuộc nhóm cần xem xét.";
+      details.appendChild(item);
+    });
 
-  const note = document.createElement("p");
-
-  if (isEducational) {
-    note.textContent =
-      "Nội dung có dấu hiệu mang tính giải thích hoặc giáo dục. Từ khóa không đồng nghĩa với hành vi bắt nạt.";
-  } else {
-    note.textContent =
-      "Hãy kiểm tra xem nội dung có đang công kích, chế giễu, đe dọa hoặc làm tổn thương người khác hay không.";
+    const note = document.createElement("p");
+    note.textContent = isEducational
+      ? "Nội dung có dấu hiệu mang tính giải thích hoặc giáo dục. Từ khóa không đồng nghĩa với hành vi bắt nạt."
+      : "Hãy kiểm tra xem nội dung có đang công kích, chế giễu, đe dọa hoặc làm tổn thương người khác hay không.";
+    details.appendChild(note);
   }
 
-  details.appendChild(note);
+  if (privacyMatches.length) {
+    const privacyNote = document.createElement("p");
+    privacyNote.textContent =
+      "Cảnh báo quyền riêng tư: Có thể chứa " +
+      privacyMatches.map(item => item.name).join(", ") +
+      ". Hãy xóa thông tin cá nhân trước khi gửi.";
+    details.appendChild(privacyNote);
+  }
 
   const finalNote = document.createElement("p");
   finalNote.textContent =
@@ -1198,115 +1099,113 @@ function scanSafetyContent() {
   "contributionMeaning",
   "contributionContext"
 ].forEach(id => {
-  document.getElementById(id).addEventListener("input", scanSafetyContent);
+  document.getElementById(id).addEventListener("input",scanSafetyContent);
 });
 
-// -----------------------------
-// COMMUNITY CONTRIBUTION FORM
-// -----------------------------
-document.getElementById("contributionForm")
-  .addEventListener("submit", async event => {
-    event.preventDefault();
+// CONTRIBUTION FORM
+document.getElementById("contributionForm").addEventListener("submit",async event => {
+  event.preventDefault();
 
-    const contentType = document.getElementById("contentType").value;
-    const title = document.getElementById("contributionTitle").value.trim();
-    const contentInput = document.getElementById("contributionContent").value.trim();
-    const meaning = document.getElementById("contributionMeaning").value.trim();
-    const context = document.getElementById("contributionContext").value.trim();
-    const category = document.getElementById("contributionCategory").value;
+  const contentType = document.getElementById("contentType").value;
+  const title = document.getElementById("contributionTitle").value.trim();
+  const contentInput = document.getElementById("contributionContent").value.trim();
+  const meaning = document.getElementById("contributionMeaning").value.trim();
+  const context = document.getElementById("contributionContext").value.trim();
+  const category = document.getElementById("contributionCategory").value;
 
-    if (!title || !contentInput) {
-      showMessage(
-        "submitMessage",
-        "Vui lòng nhập tiêu đề và nội dung.",
-        "error"
-      );
-      return;
-    }
+  if (!title || !contentInput) {
+    showMessage("submitMessage","Vui lòng nhập tiêu đề và nội dung.","error");
+    return;
+  }
 
-    if (contentType === "slang" && !meaning) {
-      showMessage(
-        "submitMessage",
-        "Vui lòng giải thích ý nghĩa của từ ngữ.",
-        "error"
-      );
-      return;
-    }
+  if (contentType === "slang" && !meaning) {
+    showMessage("submitMessage","Vui lòng giải thích ý nghĩa của từ ngữ.","error");
+    return;
+  }
 
-    const safetyPanel = document.getElementById("safetyPanel");
+  scanSafetyContent();
 
-    if (safetyPanel.classList.contains("show") &&
-        !safetyPanel.classList.contains("safe")) {
-      const confirmed = window.confirm(
-        "CIP phát hiện từ khóa cần xem xét.\n\n" +
-        "Bạn đã kiểm tra ngữ cảnh và chắc chắn nội dung không nhằm công kích, " +
-        "đe dọa hoặc làm tổn thương người khác chưa?\n\n" +
-        "Nội dung vẫn sẽ được QTV kiểm duyệt."
-      );
+  const combined = title + " " + contentInput + " " + meaning + " " + context;
+  const privacyPatterns = [
+    /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i,
+    /(?:\+?84|0)\s?(?:\d[\s.-]?){8,10}/,
+    /https?:\/\/[^\s]+/i
+  ];
 
-      if (!confirmed) return;
-    }
+  if (privacyPatterns.some(pattern => pattern.test(combined))) {
+    showMessage(
+      "submitMessage",
+      "Hãy xóa email, số điện thoại hoặc liên kết khỏi nội dung trước khi gửi.",
+      "error"
+    );
+    return;
+  }
 
-    const content = contentType === "slang" ? meaning : contentInput;
+  const safetyPanel = document.getElementById("safetyPanel");
 
-    const button = document.getElementById("submitContribution");
-    button.disabled = true;
-    button.textContent = "Đang gửi...";
+  if (safetyPanel.classList.contains("show") &&
+      !safetyPanel.classList.contains("safe")) {
+    const confirmed = window.confirm(
+      "CIP phát hiện nội dung cần xem xét hoặc thông tin cần chú ý.\n\n" +
+      "Bạn đã kiểm tra ngữ cảnh và bảo đảm nội dung không nhằm công kích, " +
+      "đe dọa hoặc làm tổn thương người khác chưa?\n\n" +
+      "Nội dung vẫn sẽ được QTV kiểm duyệt."
+    );
 
-    try {
-      const { error } = await supabaseClient
-        .from("contributions")
-        .insert({
-          content_type:contentType,
-          title,
-          content,
-          meaning:meaning || null,
-          context:context || null,
-          category
-        });
+    if (!confirmed) return;
+  }
 
-      if (error) throw error;
+  const content = contentType === "slang" ? meaning : contentInput;
+  const button = document.getElementById("submitContribution");
+  button.disabled = true;
+  button.textContent = "Đang gửi...";
 
-      showMessage(
-        "submitMessage",
-        "Đã gửi đóng góp thành công. Nội dung đang chờ QTV kiểm duyệt.",
-        "success"
-      );
+  try {
+    const {error} = await supabaseClient
+      .from("contributions")
+      .insert({
+        content_type:contentType,
+        title,
+        content,
+        meaning:meaning || null,
+        context:context || null,
+        category
+      });
 
-      document.getElementById("contributionForm").reset();
+    if (error) throw error;
 
-      safetyPanel.classList.remove("show", "safe");
-      document.getElementById("safetyTitle").textContent =
-        "CIP Safety Detection";
-      document.getElementById("safetyDetails").replaceChildren();
+    showMessage(
+      "submitMessage",
+      "Đã tiếp nhận đóng góp. Nội dung đang chờ QTV kiểm duyệt và chỉ hiển thị công khai sau khi được duyệt.",
+      "success"
+    );
 
-    } catch (error) {
-      showMessage(
-        "submitMessage",
-        "Không gửi được: " + error.message,
-        "error"
-      );
-    } finally {
-      button.disabled = false;
-      button.textContent = "Gửi đóng góp";
-    }
-  });
+    document.getElementById("contributionForm").reset();
+    safetyPanel.classList.remove("show","safe");
+    document.getElementById("safetyTitle").textContent = "CIP Safety Detection";
+    document.getElementById("safetyDetails").replaceChildren();
 
-// -----------------------------
+  } catch(error) {
+    showMessage("submitMessage","Không gửi được: " + error.message,"error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Gửi đóng góp";
+  }
+});
+
 // STARTUP
-// -----------------------------
 async function initialize() {
   updateAuthUI();
 
-  const requestedPage = location.hash.replace("#", "") || "home";
-  openPage(requestedPage, { updateHash:false });
+  const requestedPage = location.hash.replace("#","") || "home";
+  openPage(requestedPage,{updateHash:false});
 
   await Promise.all([
     loadDictionary(),
     loadApprovedContributions()
   ]);
 
-  const { data, error } = await supabaseClient.auth.getSession();
+  const {data,error} = await supabaseClient.auth.getSession();
 
   if (!error) {
     currentUser = data.session?.user || null;
